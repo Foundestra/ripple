@@ -1,0 +1,12 @@
+diff --git a/src/recommendation/src/main/java/oteldemo/recommendation/RecommendationService.java b/src/recommendation/src/main/java/oteldemo/recommendation/RecommendationService.java
+--- a/src/recommendation/src/main/java/oteldemo/recommendation/RecommendationService.java
++++ b/src/recommendation/src/main/java/oteldemo/recommendation/RecommendationService.java
+@@ -73,7 +73,7 @@
+       StreamObserver<ListRecommendationsResponse> responseObserver) {
+     List<String> productIds = getProductList(request.getProductIdsList());
+     Span.current().setAttribute("demo.product.recommended.count", productIds.size());
+-    logger.info("Receive ListRecommendations for product ids:{}", productIds);
++    logger.info("Received ListRecommendations for product ids:{}", productIds);
+     recommendations.add(productIds.size(), CATALOG_RECOMMENDATION);
+ 
+     responseObserver.onNext(

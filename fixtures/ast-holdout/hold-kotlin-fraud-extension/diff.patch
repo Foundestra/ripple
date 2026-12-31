@@ -1,0 +1,20 @@
+diff --git a/src/fraud-detection/src/main/kotlin/frauddetection/main.kt b/src/fraud-detection/src/main/kotlin/frauddetection/main.kt
+--- a/src/fraud-detection/src/main/kotlin/frauddetection/main.kt
++++ b/src/fraud-detection/src/main/kotlin/frauddetection/main.kt
+@@ -90,7 +90,7 @@
+                         Thread.sleep(sleepMs.toLong())
+                     }
+                     val orders = OrderResult.parseFrom(record.value())
+-                    logger.info("Consumed record with orderId: ${orders.orderId}, and updated total count to: $newCount")
++                    logger.info("Consumed record with orderId: ${orders.orderId}, highValue=${orders.isHighValue()}, and updated total count to: $newCount")
+                     newCount
+                 }
+         }
+@@ -131,3 +131,7 @@
+     client.evaluationContext = ImmutableContext(clientAttrs)
+     return client.getBooleanValue(ff, false)
+ }
++
++fun OrderResult.isHighValue(): Boolean {
++    return this.orderId.length > 0 && this.orderItemsCount > 3
++}

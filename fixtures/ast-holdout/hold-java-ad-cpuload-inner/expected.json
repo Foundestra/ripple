@@ -1,0 +1,29 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/ad/src/main/java/oteldemo/problempattern/CPULoad.java",
+      "language": "java",
+      "kind": "method",
+      "name": "CPULoad.Logarithmizer.run",
+      "change": "modified",
+      "service": "ad"
+    },
+    {
+      "file": "src/ad/src/main/java/oteldemo/problempattern/CPULoad.java",
+      "language": "java",
+      "kind": "class",
+      "name": "CPULoad.Logarithmizer",
+      "change": "modified",
+      "service": "ad"
+    },
+    {
+      "file": "src/ad/src/main/java/oteldemo/problempattern/CPULoad.java",
+      "language": "java",
+      "kind": "class",
+      "name": "CPULoad",
+      "change": "modified",
+      "service": "ad"
+    }
+  ]
+}

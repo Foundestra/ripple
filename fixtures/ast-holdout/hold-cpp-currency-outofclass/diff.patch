@@ -1,0 +1,46 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -178,19 +178,7 @@
+   	return Status::OK;
+   }
+ 
+-  double getDouble(Money& money) {
+-    auto units = money.units();
+-    auto nanos = money.nanos();
+-
+-    double decimal = 0.0;
+-    while (nanos != 0) {
+-      double t = (double)(nanos%10)/10;
+-      nanos = nanos/10;
+-      decimal = decimal/10 + t;
+-    }
+-
+-    return double(units) + decimal;
+-  }
++  double getDouble(Money& money);
+ 
+   void getUnitsAndNanos(Money& money, double value) {
+     long unit = (long)value;
+@@ -276,6 +264,21 @@
+   }
+ };
+ 
++
++double CurrencyService::getDouble(Money& money) {
++  auto units = money.units();
++  auto nanos = money.nanos();
++
++  double decimal = 0.0;
++  while (nanos != 0) {
++    double t = (double)(nanos%10)/10;
++    nanos = nanos/10;
++    decimal = decimal/10 + t;
++  }
++
++  return double(units) + decimal;
++}
++
+ ServerShutdownResult RunServer(uint16_t port, const sigset_t& shutdown_signals)
+ {
+   std::string ip("0.0.0.0");

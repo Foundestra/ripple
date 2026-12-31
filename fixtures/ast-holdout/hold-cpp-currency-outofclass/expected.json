@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/currency/src/server.cpp",
+      "language": "cpp",
+      "kind": "method",
+      "name": "CurrencyService.getDouble",
+      "change": "modified",
+      "service": "currency"
+    },
+    {
+      "file": "src/currency/src/server.cpp",
+      "language": "cpp",
+      "kind": "class",
+      "name": "CurrencyService",
+      "change": "modified",
+      "service": "currency"
+    }
+  ]
+}

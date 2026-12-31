@@ -1,0 +1,12 @@
+diff --git a/src/frontend/gateways/Session.gateway.ts b/src/frontend/gateways/Session.gateway.ts
+--- a/src/frontend/gateways/Session.gateway.ts
++++ b/src/frontend/gateways/Session.gateway.ts
+@@ -35,7 +35,7 @@
+   setSessionValue<K extends keyof ISession>(key: K, value: ISession[K]) {
+     const session = this.getSession();
+ 
+-    localStorage.setItem(sessionKey, JSON.stringify({ ...session, [key]: value }));
++    localStorage.setItem(sessionKey, JSON.stringify({ ...session, [key]: value, updated: true }));
+   },
+ });
+ 

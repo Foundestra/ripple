@@ -1,0 +1,13 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/checkout/kafka/producer.go",
+      "language": "go",
+      "kind": "function",
+      "name": "CreateKafkaProducer",
+      "change": "modified",
+      "service": "checkout"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "hold-cpp-currency-outofclass",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "cpp"
+  ],
+  "case": "C++ out-of-class method definition",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "hold-comment-only-java-memoryutils",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "java"
+  ],
+  "case": "comment-only change",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

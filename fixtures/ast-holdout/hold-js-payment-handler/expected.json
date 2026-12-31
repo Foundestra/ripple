@@ -1,0 +1,13 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/payment/index.js",
+      "language": "javascript",
+      "kind": "function",
+      "name": "chargeServiceHandler",
+      "change": "modified",
+      "service": "payment"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "hold-go-checkout-kafka-goroutine",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "go"
+  ],
+  "case": "edit inside unnamed goroutine",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

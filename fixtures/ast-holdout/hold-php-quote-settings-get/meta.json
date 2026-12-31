@@ -1,0 +1,11 @@
+{
+  "id": "hold-php-quote-settings-get",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "php"
+  ],
+  "case": "PHP class method implementing an interface",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

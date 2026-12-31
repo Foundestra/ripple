@@ -12,6 +12,8 @@ Work is limited to the static-analysis adapter from PR #10 and its Tree-sitter d
 
 `npm run eval:ast` prints the percentage of fixtures where the extracted set of changed symbols exactly matches the expected set. `npm test` must stay green for any change to be kept. Experiment 1 fixes the `npm ci` failure on #10.
 
+Hold-out measurement: `fixtures/ast-holdout/` is a separate scored set. Run it with `npm run eval:ast -- --set holdout` or `npm run eval:ast:holdout`. The loop must never tune on or edit `fixtures/ast-holdout/`.
+
 ## Stop rule
 
 Stop at 90% match, 25 experiments, or 6 hours, whichever comes first. Report the top 3 results in the morning.

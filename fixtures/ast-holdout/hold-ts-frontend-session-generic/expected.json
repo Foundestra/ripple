@@ -1,0 +1,13 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/frontend/gateways/Session.gateway.ts",
+      "language": "typescript",
+      "kind": "function",
+      "name": "SessionGateway.setSessionValue",
+      "change": "modified",
+      "service": "frontend"
+    }
+  ]
+}

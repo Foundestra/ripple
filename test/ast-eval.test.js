@@ -8,7 +8,9 @@ import {
   compareSymbolSets,
   formatEvalReport,
   listAstFixtures,
+  resolveAstFixturesDir,
   runAstEval,
+  scoreNonEmptyResults,
   scoreResults,
   symbolKey,
 } from '../src/eval/astEval.js';
@@ -128,4 +130,19 @@ test('runAstEval can score the checked-in fixtures without throwing', async () =
   assert.equal(report.results.length, listAstFixtures(fixturesDir).length);
   assert.ok(report.score.total > 0);
   assert.equal(typeof report.score.percent, 'number');
+});
+
+test('resolveAstFixturesDir keeps hold-out fixtures off the tuning path', () => {
+  assert.equal(resolveAstFixturesDir(ROOT, 'tuning'), path.join(ROOT, 'fixtures', 'ast'));
+  assert.equal(resolveAstFixturesDir(ROOT, 'holdout'), path.join(ROOT, 'fixtures', 'ast-holdout'));
+  const holdoutDir = path.join(ROOT, 'fixtures', 'ast-holdout');
+  const holdout = listAstFixtures(holdoutDir);
+  assert.ok(holdout.length >= 15, `expected about 15 hold-out fixtures, got ${holdout.length}`);
+  assert.match(fs.readFileSync(path.join(holdoutDir, 'README.md'), 'utf8'), /must never tune on or edit this folder/);
+  assert.match(fs.readFileSync(path.join(holdoutDir, 'LABELS.md'), 'utf8'), /## Labeling rules/);
+  const nonempty = scoreNonEmptyResults(
+    holdout.map((fixture) => ({ pass: true, expected: fixture.expected.symbols || [] })),
+  );
+  assert.ok(nonempty.total > 0);
+  assert.ok(nonempty.total < holdout.length);
 });

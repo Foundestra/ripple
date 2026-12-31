@@ -1,0 +1,11 @@
+{
+  "id": "hold-go-catalog-opamp-multiline",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "go"
+  ],
+  "case": "Go function with multi-line params",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

@@ -1,0 +1,14 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/checkout/money/money.go",
+      "language": "go",
+      "kind": "function",
+      "name": "IsZeroAmount",
+      "change": "renamed",
+      "service": "checkout",
+      "old_name": "IsZero"
+    }
+  ]
+}

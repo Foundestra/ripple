@@ -1,0 +1,12 @@
+diff --git a/src/ad/src/main/java/oteldemo/problempattern/CPULoad.java b/src/ad/src/main/java/oteldemo/problempattern/CPULoad.java
+--- a/src/ad/src/main/java/oteldemo/problempattern/CPULoad.java
++++ b/src/ad/src/main/java/oteldemo/problempattern/CPULoad.java
+@@ -99,7 +99,7 @@
+         @Override
+         public void run() {
+             while (shouldRun) {
+-                Math.log(System.currentTimeMillis());
++                Math.log1p(System.currentTimeMillis());
+             }
+         }
+ 

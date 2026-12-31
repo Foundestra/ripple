@@ -1,0 +1,11 @@
+{
+  "id": "hold-csharp-cart-valkey-getcart",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "csharp"
+  ],
+  "case": "interface implementation method",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

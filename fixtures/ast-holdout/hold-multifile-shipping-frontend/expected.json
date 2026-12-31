@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/shipping/src/shipping_service/quote.rs",
+      "language": "rust",
+      "kind": "function",
+      "name": "create_quote_from_float",
+      "change": "modified",
+      "service": "shipping"
+    },
+    {
+      "file": "src/frontend/gateways/rpc/Currency.gateway.ts",
+      "language": "typescript",
+      "kind": "function",
+      "name": "CurrencyGateway.convert",
+      "change": "modified",
+      "service": "frontend"
+    }
+  ]
+}
