@@ -111,7 +111,7 @@ export function buildChangedSymbols({ diffFiles, sourceFor, parse }) {
     const touched = [...f.changedLines, ...f.removedAt];
     for (const d of definitionsOf(root, language)) {
       if (touched.some((l) => l >= d.startLine && l <= d.endLine)) {
-        symbols.push({ path: f.path, language, name: d.name, kind: d.kind, startLine: d.startLine, endLine: d.endLine });
+        symbols.push({ path: f.path, language, name: d.name, kind: d.kind, change: 'modified', startLine: d.startLine, endLine: d.endLine });
       }
     }
   }
