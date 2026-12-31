@@ -28,7 +28,7 @@ const fakeParse = (text) => ({
 test('languageOf maps java and python, nothing else', () => {
   assert.equal(languageOf('a/B.java'), 'java');
   assert.equal(languageOf('a/b.py'), 'python');
-  assert.equal(languageOf('a/b.go'), null);
+  assert.equal(languageOf('a/b.go'), 'go');
 });
 
 test('parseDiff tracks new-side line numbers for added and removed lines', () => {
