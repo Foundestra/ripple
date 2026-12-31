@@ -1,0 +1,13 @@
+diff --git a/src/quote/Dockerfile b/src/quote/Dockerfile
+index 3b08ea34..e0afb283 100644
+--- a/src/quote/Dockerfile
++++ b/src/quote/Dockerfile
+@@ -2,7 +2,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ 
+ 
+-FROM ghcr.io/mlocati/php-extension-installer:2.12.0@sha256:1afade3e29cfc97362cf5885e5ac333bf2faab1146cb28ebbb59b17e68f87e88 AS installer
++FROM ghcr.io/mlocati/php-extension-installer:2.12.1@sha256:486d090fba21c04170262152c0ae63e7434d75e84fdd13450201c7fd54721b22 AS installer
+ 
+ FROM docker.io/library/composer:2.10.3@sha256:af98f42dfff7c68ba8d53c2164fd9fde1087b7d449514baa38c418b1f6bc4bac AS vendor
+ 

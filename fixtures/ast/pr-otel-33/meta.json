@@ -1,0 +1,13 @@
+{
+  "id": "pr-otel-33",
+  "status": "REVIEWED",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 33,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/33",
+  "title": "chore(deps): bump the src-currency group across 2 directories with 1 update",
+  "languages": [
+    "dockerfile"
+  ],
+  "notes": "src/currency Dockerfiles only. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

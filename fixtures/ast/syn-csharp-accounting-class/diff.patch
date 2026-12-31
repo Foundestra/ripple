@@ -1,0 +1,12 @@
+diff --git a/src/accounting/Consumer.cs b/src/accounting/Consumer.cs
+--- a/src/accounting/Consumer.cs
++++ b/src/accounting/Consumer.cs
+@@ -28,7 +28,7 @@
+ 
+ internal class Consumer : BackgroundService
+ {
+-    private static readonly string TopicName = Environment.GetEnvironmentVariable("KAFKA_TOPIC") ?? "orders";
++    private static readonly string TopicName = Environment.GetEnvironmentVariable("KAFKA_TOPIC") ?? "orders.v1";
+ 
+     private readonly ILogger _logger;
+     private readonly IConsumer<string, byte[]> _consumer;

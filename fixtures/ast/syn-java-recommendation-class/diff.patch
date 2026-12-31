@@ -1,0 +1,12 @@
+diff --git a/src/recommendation/src/main/java/oteldemo/recommendation/RecommendationService.java b/src/recommendation/src/main/java/oteldemo/recommendation/RecommendationService.java
+--- a/src/recommendation/src/main/java/oteldemo/recommendation/RecommendationService.java
++++ b/src/recommendation/src/main/java/oteldemo/recommendation/RecommendationService.java
+@@ -37,7 +37,7 @@
+   private static final Logger logger = LoggerFactory.getLogger(RecommendationService.class);
+ 
+   private static final String CACHE_FAILURE_FLAG = "recommendationCacheFailure";
+-  private static final int MAX_RESPONSES = 5;
++  private static final int MAX_RESPONSES = 6;
+   private static final AttributeKey<List<String>> FILTERED_LIST =
+       AttributeKey.stringArrayKey("demo.product.filtered.list");
+   private static final Attributes CATALOG_RECOMMENDATION =

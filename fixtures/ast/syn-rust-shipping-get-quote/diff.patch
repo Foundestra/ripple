@@ -1,0 +1,12 @@
+diff --git a/src/shipping/src/shipping_service.rs b/src/shipping/src/shipping_service.rs
+--- a/src/shipping/src/shipping_service.rs
++++ b/src/shipping/src/shipping_service.rs
+@@ -40,7 +40,7 @@
+         name: "shipping.quote.sent",
+         dollars = quote.dollars,
+         cents = quote.cents,
+-        "Sending Quote"
++        "Sending shipping quote"
+     );
+ 
+     HttpResponse::Ok().json(reply)

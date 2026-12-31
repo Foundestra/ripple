@@ -1,0 +1,13 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/accounting/Consumer.cs",
+      "language": "csharp",
+      "kind": "class",
+      "name": "Consumer",
+      "change": "modified",
+      "service": "accounting"
+    }
+  ]
+}

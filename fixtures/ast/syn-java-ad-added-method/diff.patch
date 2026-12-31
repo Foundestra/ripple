@@ -1,0 +1,14 @@
+diff --git a/src/ad/src/main/java/oteldemo/AdService.java b/src/ad/src/main/java/oteldemo/AdService.java
+--- a/src/ad/src/main/java/oteldemo/AdService.java
++++ b/src/ad/src/main/java/oteldemo/AdService.java
+@@ -270,6 +270,10 @@
+ 
+   private static final Random random = new Random();
+ 
++  private int adsToServe() {
++    return MAX_ADS_TO_SERVE;
++  }
++
+   private List<Ad> getRandomAds() {
+ 
+     List<Ad> ads = new ArrayList<>(MAX_ADS_TO_SERVE);

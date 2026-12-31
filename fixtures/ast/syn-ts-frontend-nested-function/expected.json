@@ -1,0 +1,13 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/frontend/gateways/Api.gateway.ts",
+      "language": "typescript",
+      "kind": "function",
+      "name": "ApiGateway.get",
+      "change": "modified",
+      "service": "frontend"
+    }
+  ]
+}

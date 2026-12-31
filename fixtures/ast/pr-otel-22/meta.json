@@ -1,0 +1,13 @@
+{
+  "id": "pr-otel-22",
+  "status": "REVIEWED",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 22,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/22",
+  "title": "Bump the \"src-payment\" group with 1 update across multiple ecosystems",
+  "languages": [
+    "javascript-manifest"
+  ],
+  "notes": "package.json and package-lock.json only. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

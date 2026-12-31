@@ -1,0 +1,29 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/load-generator/locustfile.py",
+      "language": "python",
+      "kind": "function",
+      "name": "get_flagd_value",
+      "change": "removed",
+      "service": "load-generator"
+    },
+    {
+      "file": "src/load-generator/locustfile.py",
+      "language": "python",
+      "kind": "method",
+      "name": "WebsiteUser.flood_home",
+      "change": "modified",
+      "service": "load-generator"
+    },
+    {
+      "file": "src/load-generator/locustfile.py",
+      "language": "python",
+      "kind": "class",
+      "name": "WebsiteUser",
+      "change": "modified",
+      "service": "load-generator"
+    }
+  ]
+}

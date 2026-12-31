@@ -1,0 +1,24 @@
+diff --git a/src/payment/charge.js b/src/payment/charge.js
+--- a/src/payment/charge.js
++++ b/src/payment/charge.js
+@@ -100,7 +100,7 @@
+     }
+ 
+     const { units, nanos, currencyCode } = request.amount;
+-    logger.info({ transactionId, cardType, lastFourDigits, amount: { units, nanos, currencyCode }, loyalty_level }, 'Transaction complete.');
++    logger.info({ transactionId, cardType, lastFourDigits, amount: { units, nanos, currencyCode }, loyalty_level }, 'Charge complete.');
+     transactionsCounter.add(1, { 'demo.payment.currency': currencyCode });
+ 
+     return { transactionId };
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -584,7 +584,7 @@
+ 		CreditCard: paymentInfo,
+ 	})
+ 	if err != nil {
+-		return "", fmt.Errorf("could not charge the card: %+v", err)
++		return "", fmt.Errorf("charge card failed: %+v", err)
+ 	}
+ 	return paymentResp.GetTransactionId(), nil
+ }

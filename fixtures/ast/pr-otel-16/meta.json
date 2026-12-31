@@ -1,0 +1,15 @@
+{
+  "id": "pr-otel-16",
+  "status": "REVIEWED",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 16,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/16",
+  "title": "Bump the \"src-react-native-app\" group with 3 updates across multiple ecosystems",
+  "languages": [
+    "dockerfile",
+    "javascript-manifest",
+    "ruby-manifest"
+  ],
+  "notes": "Gemfile.lock, Dockerfile, package.json, package-lock.json; not in catalog.yaml. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

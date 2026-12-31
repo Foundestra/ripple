@@ -1,0 +1,13 @@
+diff --git a/src/fraud-detection/src/main/kotlin/frauddetection/main.kt b/src/fraud-detection/src/main/kotlin/frauddetection/main.kt
+--- a/src/fraud-detection/src/main/kotlin/frauddetection/main.kt
++++ b/src/fraud-detection/src/main/kotlin/frauddetection/main.kt
+@@ -111,8 +111,7 @@
+     val clientAttrs = mutableMapOf<String, Value>()
+     clientAttrs["session"] = Value(uuid.toString())
+     client.evaluationContext = ImmutableContext(clientAttrs)
+-    val intValue = client.getIntegerValue(ff, 0)
+-    return intValue
++    return client.getIntegerValue(ff, 0)
+ }
+ 
+ /**

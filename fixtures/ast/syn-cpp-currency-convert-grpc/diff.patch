@@ -1,0 +1,12 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -222,7 +222,7 @@
+                                       options);
+     auto scope = get_tracer("currency")->WithActiveSpan(span);
+ 
+-    span->AddEvent("Processing currency conversion request");
++    span->AddEvent("Processing Convert request");
+ 
+     try {
+       // Do the conversion work

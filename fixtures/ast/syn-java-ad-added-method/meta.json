@@ -1,0 +1,11 @@
+{
+  "id": "syn-java-ad-added-method",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "java"
+  ],
+  "case": "added method",
+  "notes": "Synthetic but realistic edit against real demo source. DRAFT label for human review."
+}

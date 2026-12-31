@@ -1,0 +1,12 @@
+diff --git a/src/email/email_server.rb b/src/email/email_server.rb
+--- a/src/email/email_server.rb
++++ b/src/email/email_server.rb
+@@ -73,7 +73,7 @@
+     Pony.mail(
+       to:       data.email,
+       from:     "noreply@example.com",
+-      subject:  "Your confirmation email",
++      subject:  "Your Astronomy Shop confirmation",
+       body:     confirmation_content + " " * whitespace_length,
+       via:      :test
+     )

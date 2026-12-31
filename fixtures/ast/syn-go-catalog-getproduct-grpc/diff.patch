@@ -1,0 +1,12 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -408,7 +408,7 @@
+ 		return nil, status.Error(codes.NotFound, msg)
+ 	}
+ 
+-	span.AddEvent("Product Found")
++	span.AddEvent("Product lookup succeeded")
+ 	span.SetAttributes(
+ 		attribute.String("demo.product.id", req.Id),
+ 		attribute.String("demo.product.name", found.Name),

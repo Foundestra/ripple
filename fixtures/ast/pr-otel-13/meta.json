@@ -1,0 +1,13 @@
+{
+  "id": "pr-otel-13",
+  "status": "REVIEWED",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 13,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/13",
+  "title": "Bump the \"src-recommendation\" group with 1 update across multiple ecosystems",
+  "languages": [
+    "gradle"
+  ],
+  "notes": "src/recommendation/build.gradle only. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

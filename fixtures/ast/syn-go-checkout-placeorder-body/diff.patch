@@ -1,0 +1,12 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -325,7 +325,7 @@
+ 	logger.LogAttrs(
+ 		ctx,
+ 		slog.LevelInfo, "[PlaceOrder]",
+-		slog.String("user_id", req.UserId),
++		slog.String("user_id", req.GetUserId()),
+ 		slog.String("user_currency", req.UserCurrency),
+ 	)
+ 

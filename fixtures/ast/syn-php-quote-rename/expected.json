@@ -1,0 +1,14 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/quote/app/routes.php",
+      "language": "php",
+      "kind": "function",
+      "name": "computeQuote",
+      "change": "renamed",
+      "service": "quote",
+      "old_name": "calculateQuote"
+    }
+  ]
+}

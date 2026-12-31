@@ -1,0 +1,12 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -457,7 +457,7 @@
+ 			if enabled && locking.CompareAndSwap(false, true) {
+ 				go func() {
+ 					defer locking.Store(false)
+-					triggerLockContention(ctx)
++					triggerLockContention(ctx) // hold lock
+ 				}()
+ 			}
+ 		}

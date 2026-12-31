@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/ad/src/main/java/oteldemo/AdService.java",
+      "language": "java",
+      "kind": "method",
+      "name": "AdService.adsToServe",
+      "change": "added",
+      "service": "ad"
+    },
+    {
+      "file": "src/ad/src/main/java/oteldemo/AdService.java",
+      "language": "java",
+      "kind": "class",
+      "name": "AdService",
+      "change": "modified",
+      "service": "ad"
+    }
+  ]
+}

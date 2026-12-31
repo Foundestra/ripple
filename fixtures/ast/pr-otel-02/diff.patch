@@ -1,0 +1,22 @@
+diff --git a/src/ad/build.gradle b/src/ad/build.gradle
+index cfde6276..2e1c5382 100644
+--- a/src/ad/build.gradle
++++ b/src/ad/build.gradle
+@@ -7,7 +7,7 @@ plugins {
+     id 'com.github.sherter.google-java-format' version '0.9'
+     id 'idea'
+     id 'application'
+-    id 'com.github.ben-manes.versions' version '0.65.0'
++    id 'com.github.ben-manes.versions' version '0.66.0'
+ }
+ 
+ repositories {
+@@ -21,7 +21,7 @@ version = "0.1.0-SNAPSHOT"
+ 
+ def opentelemetryVersion = "1.67.0"
+ def opentelemetryInstrumentationVersion = "2.32.0"
+-def grpcVersion = "1.84.2"
++def grpcVersion = "1.84.3"
+ def jacksonVersion = "2.22.3"
+ def protocVersion = "4.36.2"
+ def prometheusMetricsVersion = "1.9.0"

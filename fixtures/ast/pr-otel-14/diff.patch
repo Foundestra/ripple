@@ -1,0 +1,13 @@
+diff --git a/src/telemetry-docs/Dockerfile b/src/telemetry-docs/Dockerfile
+index 6bccc086..c92f9e35 100644
+--- a/src/telemetry-docs/Dockerfile
++++ b/src/telemetry-docs/Dockerfile
+@@ -25,7 +25,7 @@ RUN /weaver/weaver registry package \
+     --v2
+ 
+ # Stage 2: Build static site
+-FROM docker.io/library/python:3.15.0rc3-slim-bookworm@sha256:ea93de1a70a03fffd10ad8cfde8f4ba969fe2658f0578af02855d1d32f49e6c2 AS site-builder
++FROM docker.io/library/python:3.15.0-slim-bookworm@sha256:122756f3fe72c4f5d3d71897888204ee85774bc79de952555b8a474e1d0a5d53 AS site-builder
+ 
+ WORKDIR /app
+ 

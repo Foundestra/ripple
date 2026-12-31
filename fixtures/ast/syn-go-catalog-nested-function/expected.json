@@ -1,0 +1,13 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/product-catalog/main.go",
+      "language": "go",
+      "kind": "function",
+      "name": "triggerLockContentionLoop",
+      "change": "modified",
+      "service": "product-catalog"
+    }
+  ]
+}

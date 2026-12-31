@@ -1,0 +1,13 @@
+{
+  "id": "pr-otel-09",
+  "status": "REVIEWED",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 9,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/9",
+  "title": "Bump the \"src-load-generator\" group with 1 update across multiple ecosystems",
+  "languages": [
+    "dockerfile"
+  ],
+  "notes": "src/load-generator/Dockerfile only. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pr-otel-15",
+  "status": "REVIEWED",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 15,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/15",
+  "title": "Bump the \"src-shipping\" group with 2 updates across multiple ecosystems",
+  "languages": [
+    "dockerfile",
+    "rust-manifest"
+  ],
+  "notes": "Cargo.lock and Dockerfile only. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}
