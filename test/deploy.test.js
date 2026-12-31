@@ -34,7 +34,8 @@ if (tool === 'terraform') {
     const outputs = {
       bootstrap_image: 'test-region-docker.pkg.dev/test-project/custom-images/custom:bootstrap',
       github_auth_mode: 'app', github_app_id: 'test-app-id',
-      secret_ids: {gemini_api_key: 'custom-gemini', github_app_private_key: 'custom-private-key', github_token: 'custom-token'},
+      secret_ids: {gemini_api_key: 'custom-gemini', github_app_private_key: 'custom-private-key', github_token: 'custom-token', dashboard_auth_token: 'custom-dashboard'},
+      dashboard_auth_token: 'test-dashboard-token', dashboard_auth_user: 'ripple',
       webhook_url: 'https://example.test/webhook/github', service_url: 'https://example.test',
       github_app_setup: {owner: 'test-org', secret_prefix: 'custom', repository_url: 'https://github.com/test-org/custom-repo'}
     };
@@ -76,7 +77,8 @@ test('redeploy refreshes settings without removing the existing service', () => 
   assert.ok(!applies.some(c => c.args.includes('deploy_service=false')));
   assert.match(result.stdout, /Ripple is live/);
   const probes = result.calls.filter(c => c.tool === 'curl');
-  assert.ok(probes.every(c => c.args.at(-1).endsWith('/api/status') && c.args.includes('--max-time')));
+  assert.ok(probes.some(c => c.args.at(-1).endsWith('/health') && c.args.includes('--max-time')));
+  assert.ok(probes.some(c => c.args.at(-1).endsWith('/api/status') && c.args.includes('-u') && c.args.includes('--max-time')));
   const bucketUpdate = result.calls.find(c => c.tool === 'gcloud' && c.args[0] === 'storage' && c.args[2] === 'update');
   assert.ok(bucketUpdate.args.includes('--versioning'));
 });

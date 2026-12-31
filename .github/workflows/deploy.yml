@@ -70,5 +70,5 @@ jobs:
           URL=$(gcloud run services describe "${{ vars.GCP_RUN_SERVICE }}" \
             --project "${{ vars.GCP_PROJECT_ID }}" --region "${{ vars.GCP_REGION }}" \
             --format 'value(status.url)')
-          curl --connect-timeout 5 --max-time 10 -fsS "$URL/api/status"
+          curl --connect-timeout 5 --max-time 10 -fsS "$URL/health"
           echo "Deployed $IMAGE to $URL" >> "$GITHUB_STEP_SUMMARY"

@@ -18,3 +18,4 @@ create_gemini_api_key = true
 
 # Optional
 alert_email = ""
+# dashboard_auth_user = "ripple"   # HTTP Basic username; password is terraform output -raw dashboard_auth_token

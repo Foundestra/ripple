@@ -212,6 +212,7 @@ Set at least:
 ```ini
 GITHUB_TOKEN=github_pat_…
 GITHUB_WEBHOOK_SECRET=pick-any-long-random-string
+RIPPLE_AUTH_TOKEN=pick-another-long-random-string
 ```
 
 ### 3.4 Push the three demo branches
@@ -225,7 +226,7 @@ Without `gh`, open the three PRs in the GitHub UI from the branches `ripple-demo
 
 ### 3.5 Deliver the PRs to Ripple: pick one option
 
-Start Ripple first (`npm run demo:full`, or `npm start` for level 4).
+Start Ripple first (`npm run demo:full`, or `npm start` for level 4). `npm start` needs `RIPPLE_AUTH_TOKEN` in `.env`; `npm run demo` and `npm run demo:full` leave the local dashboard open.
 
 **Option A: no tunnel (simplest, works on any network).** Replay the PR as a signed webhook from your laptop:
 
@@ -293,6 +294,7 @@ RIPPLE_GRAPH_SOURCE=auto          # Prometheus → Jaeger → snapshot
 PROMETHEUS_URL=http://localhost:9090
 JAEGER_URL=http://localhost:8080/jaeger/ui
 RIPPLE_GRAPH_REFRESH_SEC=30
+RIPPLE_AUTH_TOKEN=pick-a-long-random-string
 ```
 
 ```bash
@@ -414,7 +416,7 @@ On GitHub, Ripple updates its existing comment in place, so re-running a PR does
 | `npm run demo` | Offline dashboard on seeded data |
 | `npm run demo:full` | OTel mock + experiments + Ripple (level 2) |
 | `npm run mock:otel` | Just the OTel mock on `:9091` |
-| `npm start` | Ripple with settings from `.env` |
+| `npm start` | Ripple with settings from `.env` (requires `RIPPLE_AUTH_TOKEN`) |
 | `npm run webhook:replay -- --repo o/r --pr N` | Deliver a real PR to local Ripple as a signed webhook |
 | `node src/cli.js analyze --fixture pr3` / `--all` / `--patch f.patch` | Analyze from the terminal |
 | `node src/cli.js graph [snapshot]` | Show the graph / save it as the offline fallback |

@@ -29,7 +29,7 @@ npm install
 npm run demo          # http://localhost:4000
 ```
 
-That runs everything on the seeded graph snapshot, catalog, tickets and incidents: no Docker, no keys, no network.
+That runs everything on the seeded graph snapshot, catalog, tickets and incidents: no Docker, no keys, no network. `npm run demo`, `npm run demo:full`, and `docker compose` leave the dashboard open for local use. `npm start` and any deployed service require `RIPPLE_AUTH_TOKEN` (see [Configuration](#configuration)).
 
 For the **full demo on a laptop**, run `npm run demo:full`. It starts Ripple's **OTel mock**, a simulated Astronomy Shop served through the real Prometheus and Jaeger APIs. Ripple records real failure experiments against it (flagd flag flips) and then refreshes the graph every 5s, so you can break `payment` live and watch the edges turn red. Everything from the mock is labelled *mock*, never *live*. **Start with [docs/JUMPSTART.md](docs/JUMPSTART.md)**. To host it on Google Cloud (Cloud Run, Gemini API key in Secret Manager, GitHub App, push-to-deploy), see **[infra/README.md](infra/README.md)**: it walks every level, from offline to real GitHub PRs to the real OpenTelemetry Demo. The dashboard is a presenter deck that follows the demo script: press `→` to advance and `1` `2` `3` to open the demo PRs. See [docs/DEMO.md](docs/DEMO.md) for the run of show and [docs/Ripple-pitch.pptx](docs/Ripple-pitch.pptx) for the pitch deck (19 slides with speaker notes).
 
@@ -120,7 +120,7 @@ Agents are deterministic by default. With `GEMINI_API_KEY` (or `ANTHROPIC_API_KE
 
    The overlay is validated with `otelcol-contrib validate` (v0.160.0, the demo's pinned version) on top of the demo's own config layers. Let it run for an hour so the graph has traffic.
 
-2. **Start Ripple** (`npm start`). With `RIPPLE_GRAPH_SOURCE=auto` it reads Prometheus servicegraph metrics, falls back to Jaeger's dependencies API, and falls back again to the snapshot. The header chip shows which is live. `node src/cli.js graph snapshot` saves the live graph as the new offline fallback.
+2. **Start Ripple** (`npm start`). Set `RIPPLE_AUTH_TOKEN` first; the browser will prompt for username `ripple` (or `RIPPLE_AUTH_USER`) and that token. With `RIPPLE_GRAPH_SOURCE=auto` it reads Prometheus servicegraph metrics, falls back to Jaeger's dependencies API, and falls back again to the snapshot. The header chip shows which is live. `node src/cli.js graph snapshot` saves the live graph as the new offline fallback.
 
    Or run Ripple plus Postgres next to the demo: `docker compose up --build` (joins the `opentelemetry-demo` network and stores the graph in Postgres).
 
@@ -140,6 +140,7 @@ Agents are deterministic by default. With `GEMINI_API_KEY` (or `ANTHROPIC_API_KE
 4. **Connect GitHub**
    - Create a webhook on your fork: payload URL `https://<ripple-host>/webhook/github`, content type `application/json`, secret = `GITHUB_WEBHOOK_SECRET`, event **Pull requests**.
    - Auth: `GITHUB_TOKEN` (comment + commit status) or a GitHub App via `GITHUB_APP_ID` + `GITHUB_APP_PRIVATE_KEY_PATH` (comment + Checks API). The App needs Pull requests, Issues and Checks write, and Contents and Commit statuses read.
+   - When a token or App is configured, `GITHUB_WEBHOOK_SECRET` is required. Ripple refuses to start without it, and unsigned or badly signed webhook requests are rejected. The webhook path does not use dashboard auth.
    - Push the demo branches: `scripts/create-demo-prs.sh /path/to/your/fork` (add `--open` to open the PRs with `gh`).
    - For a local server, expose it with any tunnel (e.g. `cloudflared tunnel --url http://localhost:4000`) and set `RIPPLE_PUBLIC_URL`.
 
@@ -161,14 +162,27 @@ Every seeded source sits behind an adapter with the same interface a real integr
 
 ## Configuration
 
-See [`.env.example`](.env.example). Nothing is required for the offline demo.
+See [`.env.example`](.env.example). Nothing is required for the offline demo (`npm run demo`).
+
+Dashboard and JSON APIs (`/`, `/api/*`, static assets) require authentication by default. `/healthz` and `/health` stay open for probes. `POST /webhook/github` stays reachable without dashboard credentials and is authenticated with the GitHub HMAC signature.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `RIPPLE_AUTH_TOKEN` | empty | Shared secret for the dashboard and APIs. Send HTTP Basic (`RIPPLE_AUTH_USER` + this token) or `Authorization: Bearer <token>`. Compared in constant time. If unset and `RIPPLE_ALLOW_UNAUTHENTICATED` is not true, every dashboard/API request is rejected. |
+| `RIPPLE_AUTH_USER` | `ripple` | HTTP Basic username. |
+| `RIPPLE_ALLOW_UNAUTHENTICATED` | `false` | Local/demo only. Opens the dashboard and APIs. Set by `npm run demo`, `npm run demo:full`, and `docker compose`. Do not set this on Cloud Run. |
+| `GITHUB_WEBHOOK_SECRET` | empty | HMAC secret for `X-Hub-Signature-256`. Required when `GITHUB_TOKEN` or a GitHub App is configured; otherwise Ripple refuses to start. |
+
+The browser prompts for Basic credentials when you open the dashboard; same-origin `fetch` and `EventSource` then send them automatically.
 
 ## Tests
 
 ```bash
-npm test                                             # 20 tests (1 needs Postgres): diff/proto parsing, graph, risk gate,
+npm test                                             # diff/proto parsing, graph, risk gate,
                                                      # webhook -> comment against a fake GitHub,
+                                                     # dashboard auth, webhook signatures,
                                                      # Prometheus/Jaeger sources, experiment runner
+                                                     # (1 test needs Postgres)
 RIPPLE_TEST_DATABASE_URL=postgres://... npm test     # + Postgres CTE parity with the in-memory graph
 ```
 
@@ -177,6 +191,7 @@ RIPPLE_TEST_DATABASE_URL=postgres://... npm test     # + Postgres CTE parity wit
 ```
 src/
   server.js               HTTP: dashboard, API, SSE events, GitHub webhook
+  auth.js                 dashboard/API token check (Basic or Bearer)
   cli.js                  analyze / graph / experiment
   core/                   orchestrator, diff + change risk, graph, intent, risk gate, agents, comment
   adapters/               catalog, graph sources (Prometheus/Jaeger/snapshot), Postgres store,

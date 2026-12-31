@@ -27,6 +27,7 @@ Object.assign(process.env, {
   JAEGER_URL: `http://localhost:${mock.port}/jaeger/ui`,
   RIPPLE_GRAPH_REFRESH_SEC: process.env.RIPPLE_FULL_DEMO_REFRESH_SEC || '5',
   OTEL_MOCK_FLAGD_FILE: mock.flagdFile,
+  RIPPLE_ALLOW_UNAUTHENTICATED: 'true',
 });
 
 const { createRipple } = await import('../src/app.js');
