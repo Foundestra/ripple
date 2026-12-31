@@ -113,18 +113,20 @@ echo "✔ GitHub credentials present ($MODE mode)"
 terraform apply -input=false -auto-approve
 URL=$(terraform output -raw service_url)
 
-# 6. Smoke test
-echo "▶ waiting for $URL/api/status"
+# 6. Smoke test. /health is unauthenticated; /api/status needs the dashboard token.
+echo "▶ waiting for $URL/health"
 HEALTH_OK=false
 for _ in $(seq 1 30); do
-  if curl --connect-timeout 5 --max-time 10 -fsS "$URL/api/status" >/dev/null 2>&1; then
+  if curl --connect-timeout 5 --max-time 10 -fsS "$URL/health" >/dev/null 2>&1; then
     HEALTH_OK=true
     break
   fi
   sleep 5
 done
-[[ "$HEALTH_OK" == true ]] || { echo "✖ service did not become healthy at $URL/api/status"; exit 1; }
-curl --connect-timeout 5 --max-time 10 -fsS "$URL/api/status" | python3 -c 'import sys,json;s=json.load(sys.stdin);print("  graph:",s["graph"]["source"],"(mock)" if s["graph"].get("mock") else "","| llm:",s["llm"],"| github:",s["github"]["mode"])'
+[[ "$HEALTH_OK" == true ]] || { echo "✖ service did not become healthy at $URL/health"; exit 1; }
+AUTH_USER=$(terraform output -raw dashboard_auth_user 2>/dev/null || echo ripple)
+AUTH_TOKEN=$(terraform output -raw dashboard_auth_token)
+curl --connect-timeout 5 --max-time 10 -fsS -u "${AUTH_USER}:${AUTH_TOKEN}" "$URL/api/status" | python3 -c 'import sys,json;s=json.load(sys.stdin);print("  graph:",s["graph"]["source"],"(mock)" if s["graph"].get("mock") else "","| llm:",s["llm"],"| github:",s["github"]["mode"])'
 
 cat <<EOF
 

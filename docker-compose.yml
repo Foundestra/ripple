@@ -17,6 +17,8 @@ services:
       JAEGER_URL: http://jaeger:16686/jaeger/ui
       RIPPLE_GRAPH_STORE: postgres
       DATABASE_URL: postgres://ripple:ripple@postgres:5432/ripple
+      # Local compose only. A deployed service must set RIPPLE_AUTH_TOKEN instead.
+      RIPPLE_ALLOW_UNAUTHENTICATED: "true"
     depends_on:
       postgres:
         condition: service_healthy

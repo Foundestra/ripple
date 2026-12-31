@@ -11,6 +11,8 @@ import { Orchestrator } from './core/orchestrator.js';
 export async function createRipple(overrides = {}) {
   const config = { ...loadConfig(), ...overrides };
   if (overrides.graph) config.graph = { ...loadConfig().graph, ...overrides.graph };
+  if (overrides.auth) config.auth = { ...loadConfig().auth, ...overrides.auth };
+  if (overrides.github) config.github = { ...loadConfig().github, ...overrides.github };
   const catalog = loadCatalog(config.dataDir);
   const graphService = await new GraphService(config, catalog, { log: overrides.log || console }).init();
   const planning = createPlanningAdapter(config);

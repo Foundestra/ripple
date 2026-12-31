@@ -6,6 +6,7 @@ import { ROOT } from './config.js';
 import { createRipple } from './app.js';
 import { listFixtures, loadFixturePr, prFromPatch } from './adapters/fixtures.js';
 import { GitHubClient, verifySignature } from './github/client.js';
+import { isPublicPath, requestAuthorized, unauthorized } from './auth.js';
 
 const PR_ACTIONS = new Set(['opened', 'reopened', 'synchronize', 'ready_for_review', 'edited']);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.ico': 'image/x-icon' };
@@ -15,6 +16,18 @@ export async function startServer(overrides = {}) {
   const { config, graphService, orchestrator, catalog, llm, planning, incidentSource } = ripple;
   const github = new GitHubClient(config.github);
   const log = overrides.log || console;
+
+  if (github.configured && !config.github.webhookSecret) {
+    const msg = 'GitHub publishing is enabled (GITHUB_TOKEN or GitHub App) but GITHUB_WEBHOOK_SECRET is not set; refusing to start';
+    log.error(msg);
+    await graphService.stop();
+    throw new Error(msg);
+  }
+  if (config.auth.allowUnauthenticated) {
+    log.info?.('[auth] RIPPLE_ALLOW_UNAUTHENTICATED is set; dashboard and APIs are open (local/demo only)');
+  } else if (!config.auth.token) {
+    log.error('[auth] RIPPLE_AUTH_TOKEN is not set; dashboard and APIs will reject requests until it is configured');
+  }
 
   const analyses = []; // newest first, capped
   const clients = new Set();
@@ -77,6 +90,8 @@ export async function startServer(overrides = {}) {
 
   const routes = {
     'GET /healthz': () => json(200, { ok: true, graph: graphService.graph?.source }),
+    // Cloud Run reserves some public paths ending in z, so uptime checks use /health.
+    'GET /health': () => json(200, { ok: true, graph: graphService.graph?.source }),
 
     'GET /api/status': () =>
       json(200, {
@@ -151,7 +166,13 @@ export async function startServer(overrides = {}) {
 
     'POST /webhook/github': async (req) => {
       const raw = await readBody(req);
-      if (!verifySignature(config.github.webhookSecret, raw, req.headers['x-hub-signature-256'])) return json(401, { error: 'bad signature' });
+      const secret = config.github.webhookSecret;
+      if (github.configured && !secret) {
+        log.error('[github] rejecting webhook: GitHub publishing is enabled but GITHUB_WEBHOOK_SECRET is not set');
+        return json(503, { error: 'webhook secret not configured' });
+      }
+      // When a secret is set, or publishing is enabled, unsigned and badly signed requests are rejected.
+      if ((github.configured || secret) && !verifySignature(secret, raw, req.headers['x-hub-signature-256'])) return json(401, { error: 'bad signature' });
       const event = req.headers['x-github-event'];
       const payload = JSON.parse(raw.toString('utf8') || '{}');
       if (event === 'ping') return json(200, { pong: true });
@@ -166,6 +187,12 @@ export async function startServer(overrides = {}) {
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
     try {
+      if (!isPublicPath(req.method, url.pathname) && !requestAuthorized(req, config.auth)) {
+        const denied = unauthorized();
+        res.writeHead(denied.status, denied.headers);
+        res.end(denied.body);
+        return;
+      }
       let handler = routes[`${req.method} ${url.pathname}`];
       let result;
       if (!handler && req.method === 'GET' && url.pathname.startsWith('/api/analyses/')) {
@@ -243,5 +270,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const g = ripple.graphService.graph;
   console.log(`Ripple listening on http://localhost:${port}`);
   console.log(`  graph: ${g.source}${g.stale ? ` (fallback; ${g.error})` : ''}  llm: ${ripple.llm.name}  planning: ${ripple.planning.name}`);
-  if (!ripple.config.github.webhookSecret) console.log('  warning: GITHUB_WEBHOOK_SECRET not set; webhook signatures are not verified');
+  if (ripple.config.auth.allowUnauthenticated) console.log('  warning: RIPPLE_ALLOW_UNAUTHENTICATED is set; dashboard and APIs are open');
+  else if (!ripple.config.auth.token) console.log('  warning: RIPPLE_AUTH_TOKEN is not set; dashboard and APIs will reject requests');
 }

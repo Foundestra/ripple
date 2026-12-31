@@ -2,8 +2,8 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const SVG = 'http://www.w3.org/2000/svg';
-const api = async (path, opts) => {
-  const res = await fetch(path, opts);
+const api = async (path, opts = {}) => {
+  const res = await fetch(path, { credentials: 'same-origin', ...opts });
   if (!res.ok) throw new Error(`${path}: ${res.status}`);
   return res.json();
 };
@@ -486,7 +486,7 @@ function addFeedItem(s) {
   $('#feedList').prepend(li);
 }
 function connectEvents() {
-  const es = new EventSource('/api/events');
+  const es = new EventSource('/api/events', { withCredentials: true });
   es.addEventListener('analysis', async (e) => {
     const s = JSON.parse(e.data);
     if (s.source !== 'github') return;

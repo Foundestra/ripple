@@ -73,13 +73,36 @@ resource "google_secret_manager_secret" "github_token" {
   depends_on = [google_project_service.apis]
 }
 
+# ---------- Dashboard / API auth token ----------
+# Generated here. Operators read it with terraform output -raw dashboard_auth_token
+# and use HTTP Basic (username dashboard_auth_user, default ripple) or Bearer.
+
+resource "random_password" "dashboard_auth_token" {
+  length  = 40
+  special = false
+}
+
+resource "google_secret_manager_secret" "dashboard_auth_token" {
+  secret_id = "${var.service_name}-dashboard-auth-token"
+  replication {
+    auto {}
+  }
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_secret_manager_secret_version" "dashboard_auth_token" {
+  secret      = google_secret_manager_secret.dashboard_auth_token.id
+  secret_data = random_password.dashboard_auth_token.result
+}
+
 # ---------- Runtime access ----------
 
 locals {
   runtime_secrets = merge(
     {
-      gemini  = google_secret_manager_secret.gemini_api_key.id
-      webhook = google_secret_manager_secret.webhook_secret.id
+      gemini    = google_secret_manager_secret.gemini_api_key.id
+      webhook   = google_secret_manager_secret.webhook_secret.id
+      dashboard = google_secret_manager_secret.dashboard_auth_token.id
     },
     var.github_auth_mode == "app" ? { github = google_secret_manager_secret.github_app_private_key.id } : { github = google_secret_manager_secret.github_token.id },
   )

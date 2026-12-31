@@ -80,6 +80,14 @@ export function loadConfig() {
       publicUrl: env('RIPPLE_PUBLIC_URL', ''),
     },
 
+    // Dashboard and JSON APIs. Deployed services must set RIPPLE_AUTH_TOKEN.
+    // RIPPLE_ALLOW_UNAUTHENTICATED is for local demo only.
+    auth: {
+      user: env('RIPPLE_AUTH_USER', 'ripple'),
+      token: env('RIPPLE_AUTH_TOKEN', ''),
+      allowUnauthenticated: bool('RIPPLE_ALLOW_UNAUTHENTICATED', false),
+    },
+
     // Demo pacing: adds small visible delays so the pipeline animation reads on stage.
     demoPacing: bool('RIPPLE_DEMO_PACING', true),
   };

@@ -29,6 +29,17 @@ output "webhook_secret" {
   sensitive   = true
 }
 
+output "dashboard_auth_token" {
+  description = "Dashboard/API password (HTTP Basic with dashboard_auth_user, or Bearer token)."
+  value       = random_password.dashboard_auth_token.result
+  sensitive   = true
+}
+
+output "dashboard_auth_user" {
+  description = "HTTP Basic username for the dashboard and JSON APIs."
+  value       = var.dashboard_auth_user
+}
+
 output "secret_ids" {
   description = "Secret Manager secrets Ripple reads."
   value = {
@@ -36,6 +47,7 @@ output "secret_ids" {
     webhook_secret         = google_secret_manager_secret.webhook_secret.secret_id
     github_app_private_key = google_secret_manager_secret.github_app_private_key.secret_id
     github_token           = google_secret_manager_secret.github_token.secret_id
+    dashboard_auth_token   = google_secret_manager_secret.dashboard_auth_token.secret_id
   }
 }
 

@@ -98,6 +98,22 @@ resource "google_cloud_run_v2_service" "ripple" {
         value = tostring(var.request_reviewers)
       }
 
+      # Dashboard and JSON APIs. Cloud Run stays publicly invokable so GitHub
+      # can reach /webhook/github; Ripple itself requires this token elsewhere.
+      env {
+        name  = "RIPPLE_AUTH_USER"
+        value = var.dashboard_auth_user
+      }
+      env {
+        name = "RIPPLE_AUTH_TOKEN"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.dashboard_auth_token.secret_id
+            version = "latest"
+          }
+        }
+      }
+
       # Dependency graph
       env {
         name  = "RIPPLE_GRAPH_SOURCE"
@@ -185,6 +201,7 @@ resource "google_cloud_run_v2_service" "ripple" {
   depends_on = [
     google_secret_manager_secret_iam_member.runtime_access,
     google_secret_manager_secret_version.webhook_secret,
+    google_secret_manager_secret_version.dashboard_auth_token,
   ]
 }
 

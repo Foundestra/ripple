@@ -125,7 +125,13 @@ variable "max_instances" {
 }
 
 variable "alert_email" {
-  description = "Email for the uptime alert on /api/status. Empty = no alerting."
+  description = "Email for the uptime alert on /health. Empty = no alerting."
   type        = string
   default     = ""
+}
+
+variable "dashboard_auth_user" {
+  description = "HTTP Basic username for the Ripple dashboard and JSON APIs. The password is the generated dashboard auth token in Secret Manager."
+  type        = string
+  default     = "ripple"
 }

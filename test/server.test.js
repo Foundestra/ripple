@@ -9,6 +9,8 @@ import { startServer } from '../src/server.js';
 import { verifySignature } from '../src/github/client.js';
 
 const quiet = { error() {}, info() {} };
+const openAuth = { allowUnauthenticated: true };
+const basic = (user, token) => ({ Authorization: `Basic ${Buffer.from(`${user}:${token}`).toString('base64')}` });
 
 const PR7 = {
   number: 7,
@@ -76,6 +78,7 @@ test('webhook -> analysis -> PR comment + status on GitHub', async () => {
     graph: { source: 'seeded', refreshSec: 0 },
     llm: { provider: 'none' },
     github: { token: 'test-token', apiUrl: gh.url, webhookSecret: secret, appId: '', privateKey: '', privateKeyPath: '', requestReviewers: false, publicUrl: 'http://ripple.test' },
+    auth: openAuth,
   });
   try {
     const payload = JSON.stringify({
@@ -110,7 +113,7 @@ test('webhook -> analysis -> PR comment + status on GitHub', async () => {
 });
 
 test('dashboard API serves graph, demo PRs and analyses', async () => {
-  const app = await startServer({ port: 0, log: quiet, graph: { source: 'seeded', refreshSec: 0 }, llm: { provider: 'none' } });
+  const app = await startServer({ port: 0, log: quiet, graph: { source: 'seeded', refreshSec: 0 }, llm: { provider: 'none' }, auth: openAuth });
   try {
     const base = `http://localhost:${app.port}`;
     const graph = await (await fetch(`${base}/api/graph`)).json();
@@ -131,7 +134,7 @@ test('dashboard API serves graph, demo PRs and analyses', async () => {
 test('replay-webhook script delivers a real PR as a signed webhook', async () => {
   const gh = await fakeGitHub(filesPayload('pr3-payment-contract'));
   const github = { token: 'test-token', apiUrl: gh.url, webhookSecret: 'replay-secret', appId: '', privateKey: '', privateKeyPath: '', requestReviewers: false, publicUrl: '' };
-  const app = await startServer({ port: 0, log: quiet, graph: { source: 'seeded', refreshSec: 0 }, llm: { provider: 'none' }, github });
+  const app = await startServer({ port: 0, log: quiet, graph: { source: 'seeded', refreshSec: 0 }, llm: { provider: 'none' }, github, auth: openAuth });
   try {
     const { execFile } = await import('node:child_process');
     const out = await new Promise((resolve, reject) =>
@@ -147,4 +150,98 @@ test('replay-webhook script delivers a real PR as a signed webhook', async () =>
     await app.close();
     gh.server.close();
   }
+});
+
+test('unauthenticated dashboard and API requests are rejected; valid auth is accepted', async () => {
+  const token = 'dashboard-secret';
+  const app = await startServer({
+    port: 0,
+    log: quiet,
+    graph: { source: 'seeded', refreshSec: 0 },
+    llm: { provider: 'none' },
+    auth: { user: 'ripple', token, allowUnauthenticated: false },
+  });
+  try {
+    const base = `http://localhost:${app.port}`;
+    assert.equal((await fetch(`${base}/`)).status, 401);
+    assert.equal((await fetch(`${base}/api/graph`)).status, 401);
+    assert.equal((await fetch(`${base}/api/status`)).status, 401);
+    assert.equal((await fetch(`${base}/api/analyses`)).status, 401);
+    assert.equal((await fetch(`${base}/healthz`)).status, 200);
+    assert.equal((await fetch(`${base}/health`)).status, 200);
+
+    const denied = await fetch(`${base}/api/graph`);
+    assert.match(denied.headers.get('www-authenticate') || '', /Basic realm="Ripple"/);
+
+    assert.equal((await fetch(`${base}/api/graph`, { headers: basic('ripple', 'wrong') })).status, 401);
+    assert.equal((await fetch(`${base}/`, { headers: basic('ripple', token) })).status, 200);
+    const graph = await (await fetch(`${base}/api/graph`, { headers: basic('ripple', token) })).json();
+    assert.ok(graph.edges.length > 15);
+    assert.equal((await fetch(`${base}/api/status`, { headers: { Authorization: `Bearer ${token}` } })).status, 200);
+  } finally {
+    await app.close();
+  }
+});
+
+test('missing RIPPLE_AUTH_TOKEN fails closed unless the local demo flag is set', async () => {
+  const locked = await startServer({
+    port: 0,
+    log: quiet,
+    graph: { source: 'seeded', refreshSec: 0 },
+    llm: { provider: 'none' },
+    auth: { token: '', allowUnauthenticated: false },
+  });
+  try {
+    assert.equal((await fetch(`http://localhost:${locked.port}/api/graph`)).status, 401);
+    assert.equal((await fetch(`http://localhost:${locked.port}/healthz`)).status, 200);
+  } finally {
+    await locked.close();
+  }
+});
+
+test('unsigned webhook is rejected when GitHub publishing is enabled; valid signature is accepted', async () => {
+  const gh = await fakeGitHub(filesPayload('pr3-payment-contract'));
+  const secret = 'hook-secret';
+  const token = 'dashboard-secret';
+  const app = await startServer({
+    port: 0,
+    log: quiet,
+    graph: { source: 'seeded', refreshSec: 0 },
+    llm: { provider: 'none' },
+    github: { token: 'test-token', apiUrl: gh.url, webhookSecret: secret, appId: '', privateKey: '', privateKeyPath: '', requestReviewers: false, publicUrl: '' },
+    auth: { user: 'ripple', token, allowUnauthenticated: false },
+  });
+  try {
+    const payload = JSON.stringify({
+      action: 'opened',
+      repository: { name: 'shop', owner: { login: 'acme' } },
+      pull_request: { number: 7, title: 'PAY-142: currency code on charge response', body: '', head: { sha: 'abc123', ref: 'feature' }, user: { login: 'priya-payments' }, html_url: 'https://github.com/acme/shop/pull/7' },
+    });
+    const sig = 'sha256=' + crypto.createHmac('sha256', secret).update(payload).digest('hex');
+    const post = (headers) => fetch(`http://localhost:${app.port}/webhook/github`, { method: 'POST', headers: { 'x-github-event': 'pull_request', ...headers }, body: payload });
+
+    assert.equal((await post({})).status, 401);
+    assert.equal((await post({ 'x-hub-signature-256': 'sha256=bad' })).status, 401);
+    assert.equal((await post({ 'x-hub-signature-256': sig })).status, 202);
+    assert.equal((await fetch(`http://localhost:${app.port}/api/analyses`)).status, 401);
+    assert.equal((await fetch(`http://localhost:${app.port}/api/analyses`, { headers: basic('ripple', token) })).status, 200);
+  } finally {
+    await app.close();
+    gh.server.close();
+  }
+});
+
+test('GitHub publishing without a webhook secret refuses to start', async () => {
+  await assert.rejects(
+    () =>
+      startServer({
+        port: 0,
+        log: quiet,
+        graph: { source: 'seeded', refreshSec: 0 },
+        llm: { provider: 'none' },
+        github: { token: 'test-token', apiUrl: 'http://localhost:9', webhookSecret: '', appId: '', privateKey: '', privateKeyPath: '', requestReviewers: false, publicUrl: '' },
+        auth: openAuth,
+      }),
+    /GITHUB_WEBHOOK_SECRET is not set/,
+  );
 });

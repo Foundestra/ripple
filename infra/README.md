@@ -18,7 +18,7 @@ How Ripple is hosted, how it connects to GitHub, and how to deploy it with one s
  │ ripple repo      │  │  Secret Manager: gemini-api-key · github-webhook-secret ·            │
  │ push to main ────┼──┼─▶ GitHub Actions ──(OIDC → Workload Identity Federation)──▶          │
  │                  │  │      builds image → Artifact Registry → rolls out Cloud Run          │
- └──────────────────┘  │  Cloud Monitoring uptime check on /api/status → email alert             │
+ └──────────────────┘  │  Cloud Monitoring uptime check on /health → email alert                 │
                        └───────────────────────────────────────────────────────────────────┘
 ```
 
@@ -31,14 +31,14 @@ How Ripple is hosted, how it connects to GitHub, and how to deploy it with one s
 | Telemetry for the demo | **OTel mock sidecar** on `localhost:9091` | Serves the same Prometheus and Jaeger APIs as the real OpenTelemetry Demo, so Ripple runs its normal code path. Labelled **mock** in the dashboard and every PR comment. |
 | CPU allocation | **Always on** (`cpu_idle = false`) | Ripple acknowledges the webhook with `202` and analyzes the PR *after* responding. With request-only CPU, Cloud Run would throttle that work. |
 | Instances | **min 1, max 1** | Webhooks are answered without a cold start. The dashboard's analysis feed is in memory, so one instance keeps it consistent (raise `max_instances` after moving that state to a database). |
-| Public access | `allUsers` → `roles/run.invoker` | GitHub must reach `/webhook/github`. Every webhook is authenticated by Ripple itself with an HMAC-SHA256 signature; unsigned or mis-signed requests get `401`. |
-| Secrets | **Secret Manager**, mounted as env vars, `latest` version | Gemini key, webhook secret, GitHub App private key (or token). Only the runtime service account can read them. |
+| Public access | `allUsers` → `roles/run.invoker` | GitHub must reach `/webhook/github`. Every webhook is authenticated by Ripple itself with an HMAC-SHA256 signature; unsigned or mis-signed requests get `401`. The dashboard and `/api/*` require HTTP Basic or a Bearer token (`RIPPLE_AUTH_TOKEN`). |
+| Secrets | **Secret Manager**, mounted as env vars, `latest` version | Gemini key, webhook secret, dashboard auth token, GitHub App private key (or token). Only the runtime service account can read them. |
 | Images | **Artifact Registry** (`<region>-docker.pkg.dev/<project>/ripple-images/ripple`) | Tagged with the git SHA; cleanup keeps the latest 15. |
 | CI/CD | **GitHub Actions + Workload Identity Federation** | No JSON service-account keys anywhere. Only `<owner>/<ripple repo>` on the configured `deploy_branch` can obtain the deployer identity. |
 | State | **GCS bucket** `<project>-ripple-tfstate` | Versioned, uniform access, public access prevented (it contains the generated secrets). |
-| Monitoring | **Uptime check** on `/api/status` every 5 min, optional email alert | Know if the webhook endpoint is down before a demo. |
+| Monitoring | **Uptime check** on `/health` every 5 min, optional email alert | Know if the service is down before a demo. `/api/status` now requires dashboard auth. |
 
-**The dashboard is public in this setup** (same service as the webhook). That's fine for a hackathon demo. For production, put the dashboard on a second Cloud Run service behind IAP and keep only the webhook public.
+Cloud Run stays publicly invokable so GitHub can deliver webhooks. The dashboard and JSON APIs require `RIPPLE_AUTH_TOKEN` (HTTP Basic username `dashboard_auth_user`, default `ripple`). Read the generated password with `terraform output -raw dashboard_auth_token`. Do not set `RIPPLE_ALLOW_UNAUTHENTICATED` on Cloud Run. For a later hardening step, the dashboard can move behind IAP on a second service.
 
 ## 2. What happens when a PR is opened
 
@@ -110,7 +110,7 @@ With `manage_github = true`, Terraform also creates the repository webhook (poin
 2. Authenticate to Google Cloud with **OIDC → Workload Identity Federation** (`google-github-actions/auth`).
 3. `docker build` and push `…/ripple:<sha>`.
 4. `gcloud run services update ripple --container ripple --image … --container otel-mock --image …`.
-5. Run an `/api/status` smoke test.
+5. Run a `/health` smoke test, then an authenticated `/api/status` check.
 
 It reads repository **variables**: `GCP_PROJECT_ID`, `GCP_REGION`, `GCP_WIF_PROVIDER`, `GCP_DEPLOYER_SA`, `GCP_IMAGE_REPO`, `GCP_RUN_SERVICE`. Terraform outputs them as `github_actions_variables` and sets them for you with `manage_github = true`.
 
@@ -139,7 +139,7 @@ The script is idempotent; re-run it after each pause.
 | 3 | `gcloud builds submit` builds the first image `…/ripple:bootstrap` | — |
 | 4 | Checks that the secrets have values. **Pauses** with instructions if the GitHub App or token is missing | Run `create-app.mjs`, install the App, set `github_app_id`, re-run |
 | 5 | `terraform apply`: Cloud Run service, public invoker, uptime check | — |
-| 6 | Smoke test: `/api/status` (graph = mock, llm = gemini, github = app) | Open a PR on the watched repo |
+| 6 | Smoke test: `/health`, then `/api/status` with the dashboard token (graph = mock, llm = gemini, github = app) | Open a PR on the watched repo. Sign in to the dashboard with the Basic credentials from Terraform outputs. |
 
 Then, for push-to-deploy, set the Actions variables on the Ripple repo, or re-apply with `manage_github = true` and `GITHUB_TOKEN` exported. The deploy workflow only deploys the default branch of `deploy_repository`; set `deploy_branch` in Terraform to that same branch.
 
@@ -150,6 +150,7 @@ Then, for push-to-deploy, set the Actions variables on the Ripple repo, or re-ap
 | Logs | `gcloud run services logs read ripple --region <region> --limit 100` |
 | Redeliver a webhook | GitHub → App settings → Advanced → Recent deliveries → Redeliver |
 | Rotate the webhook secret | Add a new version to `ripple-github-webhook-secret`, update it in the App settings, then roll a new revision so `latest` is re-read: `gcloud run services update ripple --region <region> --update-labels rotated=$(date +%s)` |
+| Dashboard login | Username `terraform output -raw dashboard_auth_user`, password `terraform output -raw dashboard_auth_token` |
 | Rotate the Gemini key | `terraform apply -replace=google_apikeys_key.gemini[0]` |
 | Pause between demos | `min_instances = 0` (the first webhook then waits for a cold start, ~2–5 s) |
 | Tear down | `terraform destroy` (the Workload Identity pool ID is reserved for 30 days afterwards) |
@@ -206,4 +207,5 @@ the entire `infra/` directory. Generated Gemini keys and webhook secrets remain 
 Terraform state, so restrict access to the remote state bucket.
 
 Cloud Run reserves some public paths ending in `z`. Public uptime and deployment
-checks use `/api/status`; internal startup and liveness probes use `/healthz`.
+checks use `/health`; internal startup and liveness probes use `/healthz`. Both
+probe paths are unauthenticated. `/api/status` requires the dashboard token.
