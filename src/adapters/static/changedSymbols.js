@@ -83,9 +83,15 @@ export function definitionsOf(root, language) {
   return out;
 }
 
+function parseRoot(parse, text, language) {
+  const root = parse(text, language);
+  if (!root || root.hasError) throw new Error('parse error');
+  return root;
+}
+
 // diffFiles: output of parseDiff. sourceFor(path) -> post-change text or null.
-// parse(text, language) -> normalized root (throws or hasError on failure), or null when no parser exists.
-export function buildChangedSymbols({ diffFiles, sourceFor, parse }) {
+// beforeFor(path) -> pre-change text or null. parse(text, language) -> normalized root.
+export function buildChangedSymbols({ diffFiles, sourceFor, beforeFor = null, parse }) {
   const symbols = [];
   const failures = [];
   let analyzed = 0;
@@ -104,19 +110,25 @@ export function buildChangedSymbols({ diffFiles, sourceFor, parse }) {
     }
     let root;
     try {
-      root = parse(text, language);
+      root = parseRoot(parse, text, language);
     } catch (err) {
       failures.push({ path: f.path, reason: err.message });
       continue;
     }
-    if (!root || root.hasError) {
-      failures.push({ path: f.path, reason: 'parse error' });
-      continue;
+    let beforeNames = null;
+    const beforeText = beforeFor?.(f.path);
+    if (beforeText != null) {
+      try {
+        beforeNames = new Set(definitionsOf(parseRoot(parse, beforeText, language), language).map((d) => `${d.kind}:${d.name}`));
+      } catch {
+        beforeNames = null;
+      }
     }
     const touched = [...f.changedLines, ...f.removedAt];
     for (const d of definitionsOf(root, language)) {
       if (touched.some((l) => l >= d.startLine && l <= d.endLine)) {
-        symbols.push({ path: f.path, language, name: d.name, kind: d.kind, change: 'modified', startLine: d.startLine, endLine: d.endLine });
+        const change = beforeNames && !beforeNames.has(`${d.kind}:${d.name}`) ? 'added' : 'modified';
+        symbols.push({ path: f.path, language, name: d.name, kind: d.kind, change, startLine: d.startLine, endLine: d.endLine });
       }
     }
   }
