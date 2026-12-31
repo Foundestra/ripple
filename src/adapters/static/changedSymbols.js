@@ -31,10 +31,11 @@ export function parseDiff(text) {
   let file = null;
   let inHunk = false;
   let newLine = 0;
+  let oldLine = 0;
   for (const line of text.split('\n')) {
     if (line.startsWith('diff --git ')) {
       const m = line.match(/^diff --git a\/(.+?) b\/(.+)$/);
-      file = { path: m ? m[2] : '', changedLines: new Set(), removedAt: new Set() };
+      file = { path: m ? m[2] : '', changedLines: new Set(), removedAt: new Set(), removedLines: new Set() };
       files.push(file);
       inHunk = false;
       continue;
@@ -45,10 +46,11 @@ export function parseDiff(text) {
       if (p !== '/dev/null') file.path = p;
       continue;
     }
-    const h = line.match(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
+    const h = line.match(/^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
     if (h) {
       inHunk = true;
-      newLine = Number(h[1]);
+      oldLine = Number(h[1]);
+      newLine = Number(h[2]);
       continue;
     }
     if (!inHunk) continue;
@@ -58,8 +60,11 @@ export function parseDiff(text) {
       newLine++;
     } else if (type === '-') {
       file.removedAt.add(newLine);
+      file.removedLines.add(oldLine);
+      oldLine++;
     } else if (type === ' ') {
       newLine++;
+      oldLine++;
     }
   }
   return files;
@@ -73,9 +78,10 @@ export function definitionsOf(root, language) {
     const kind = kinds.get(node.type);
     let next = enclosing;
     if (kind && node.name) {
+      const resolvedKind = language === 'python' && kind === 'function' && enclosing ? 'method' : kind;
       const name = enclosing ? `${enclosing}.${node.name}` : node.name;
-      out.push({ name, kind, startLine: node.startLine, endLine: node.endLine });
-      if (kind === 'class' || kind === 'interface' || kind === 'enum') next = name;
+      out.push({ name, kind: resolvedKind, startLine: node.startLine, endLine: node.endLine });
+      if (resolvedKind === 'class' || resolvedKind === 'interface' || resolvedKind === 'enum') next = name;
     }
     for (const child of node.children || []) walk(child, next);
   };
@@ -116,19 +122,30 @@ export function buildChangedSymbols({ diffFiles, sourceFor, beforeFor = null, pa
       continue;
     }
     let beforeNames = null;
+    let beforeDefs = [];
     const beforeText = beforeFor?.(f.path);
     if (beforeText != null) {
       try {
-        beforeNames = new Set(definitionsOf(parseRoot(parse, beforeText, language), language).map((d) => `${d.kind}:${d.name}`));
+        beforeDefs = definitionsOf(parseRoot(parse, beforeText, language), language);
+        beforeNames = new Set(beforeDefs.map((d) => `${d.kind}:${d.name}`));
       } catch {
         beforeNames = null;
+        beforeDefs = [];
       }
     }
+    const afterNames = new Set(definitionsOf(root, language).map((d) => `${d.kind}:${d.name}`));
     const touched = [...f.changedLines, ...f.removedAt];
     for (const d of definitionsOf(root, language)) {
       if (touched.some((l) => l >= d.startLine && l <= d.endLine)) {
         const change = beforeNames && !beforeNames.has(`${d.kind}:${d.name}`) ? 'added' : 'modified';
         symbols.push({ path: f.path, language, name: d.name, kind: d.kind, change, startLine: d.startLine, endLine: d.endLine });
+      }
+    }
+    for (const d of beforeDefs) {
+      const key = `${d.kind}:${d.name}`;
+      if (afterNames.has(key)) continue;
+      if ([...(f.removedLines || [])].some((l) => l >= d.startLine && l <= d.endLine)) {
+        symbols.push({ path: f.path, language, name: d.name, kind: d.kind, change: 'removed', startLine: d.startLine, endLine: d.endLine });
       }
     }
   }
