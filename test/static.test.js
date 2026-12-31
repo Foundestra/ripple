@@ -61,7 +61,7 @@ test('buildChangedSymbols matches hunk lines to definition spans and counts pars
   const diff = 'diff --git a/src/payment/Charge.java b/src/payment/Charge.java\n+++ b/src/payment/Charge.java\n@@ -4,2 +4,3 @@\n ctx\n+added\n ctx\n';
   const diffFiles = parseDiff(diff);
   const out = buildChangedSymbols({ diffFiles, sourceFor: () => 'x', parse: () => tree });
-  assert.deepEqual(out.symbols.map((s) => s.name).sort(), ['Charge', 'charge']);
+  assert.deepEqual(out.symbols.map((s) => s.name).sort(), ['Charge', 'Charge.charge']);
   assert.equal(out.failures.length, 0);
 
   const noParser = buildChangedSymbols({ diffFiles, sourceFor: () => 'x', parse: null });

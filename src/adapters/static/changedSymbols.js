@@ -69,12 +69,17 @@ export function definitionsOf(root, language) {
   const kinds = DEFINITION_TYPES[language];
   if (!kinds) return [];
   const out = [];
-  const walk = (node) => {
+  const walk = (node, enclosing) => {
     const kind = kinds.get(node.type);
-    if (kind && node.name) out.push({ name: node.name, kind, startLine: node.startLine, endLine: node.endLine });
-    for (const child of node.children || []) walk(child);
+    let next = enclosing;
+    if (kind && node.name) {
+      const name = enclosing ? `${enclosing}.${node.name}` : node.name;
+      out.push({ name, kind, startLine: node.startLine, endLine: node.endLine });
+      if (kind === 'class' || kind === 'interface' || kind === 'enum') next = name;
+    }
+    for (const child of node.children || []) walk(child, next);
   };
-  walk(root);
+  walk(root, '');
   return out;
 }
 
