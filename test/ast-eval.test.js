@@ -118,7 +118,7 @@ test('runAstEval scores a tiny fixture directory with a stub parser', async () =
   });
   // The stub extractor does not emit `change`, so exact match fails until the adapter grows that field.
   assert.equal(report.results.length, 1);
-  assert.equal(report.results[0].extracted.some((s) => s.name === 'ping'), true);
+  assert.equal(report.results[0].extracted.some((s) => s.name === 'Ad.ping'), true);
   const text = formatEvalReport(report);
   assert.match(text, /AST exact match: /);
 });

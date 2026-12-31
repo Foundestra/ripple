@@ -68,7 +68,8 @@ export async function extractFixtureSymbols(fixture, { parse, catalog }) {
   const diffFiles = parseDiff(fixture.diff);
   const sourceFor = (filePath) =>
     readSide(fixture.dir, 'after', filePath) ?? readSide(fixture.dir, 'before', filePath);
-  const built = buildChangedSymbols({ diffFiles, sourceFor, parse });
+  const beforeFor = (filePath) => readSide(fixture.dir, 'before', filePath);
+  const built = buildChangedSymbols({ diffFiles, sourceFor, beforeFor, parse });
   return {
     symbols: (built.symbols || []).map((s) => normalizeSymbol(s, catalog)),
     failures: built.failures || [],

@@ -3,7 +3,20 @@
 // intersects the two. Parse failures are counted, never silently dropped.
 // Normalized node shape: { type, name, text?, startLine, endLine, hasError?, children }.
 
-const LANGUAGES = { '.java': 'java', '.py': 'python' };
+const LANGUAGES = {
+  '.java': 'java',
+  '.py': 'python',
+  '.go': 'go',
+  '.js': 'javascript',
+  '.ts': 'typescript',
+  '.cs': 'csharp',
+  '.cpp': 'cpp',
+  '.rb': 'ruby',
+  '.rs': 'rust',
+  '.kt': 'kotlin',
+  '.php': 'php',
+};
+const TREE_SITTER_LANGUAGES = new Set(['java', 'python']);
 const DEFINITION_TYPES = {
   java: new Map([
     ['class_declaration', 'class'],
@@ -31,10 +44,11 @@ export function parseDiff(text) {
   let file = null;
   let inHunk = false;
   let newLine = 0;
+  let oldLine = 0;
   for (const line of text.split('\n')) {
     if (line.startsWith('diff --git ')) {
       const m = line.match(/^diff --git a\/(.+?) b\/(.+)$/);
-      file = { path: m ? m[2] : '', changedLines: new Set(), removedAt: new Set() };
+      file = { path: m ? m[2] : '', changedLines: new Set(), removedAt: new Set(), removedLines: new Set() };
       files.push(file);
       inHunk = false;
       continue;
@@ -45,10 +59,11 @@ export function parseDiff(text) {
       if (p !== '/dev/null') file.path = p;
       continue;
     }
-    const h = line.match(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
+    const h = line.match(/^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
     if (h) {
       inHunk = true;
-      newLine = Number(h[1]);
+      oldLine = Number(h[1]);
+      newLine = Number(h[2]);
       continue;
     }
     if (!inHunk) continue;
@@ -58,29 +73,165 @@ export function parseDiff(text) {
       newLine++;
     } else if (type === '-') {
       file.removedAt.add(newLine);
+      file.removedLines.add(oldLine);
+      oldLine++;
     } else if (type === ' ') {
       newLine++;
+      oldLine++;
     }
   }
   return files;
+}
+
+function lineEndByBraces(lines, startIdx) {
+  let depth = 0;
+  let seen = false;
+  for (let i = startIdx; i < lines.length; i++) {
+    for (const ch of lines[i]) {
+      if (ch === '{') {
+        depth++;
+        seen = true;
+      } else if (ch === '}') {
+        depth--;
+      }
+    }
+    if (seen && depth <= 0) return i + 1;
+  }
+  return lines.length;
+}
+
+function lineEndByIndent(lines, startIdx) {
+  const indent = lines[startIdx].match(/^\s*/)[0].length;
+  for (let i = startIdx + 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    const next = lines[i].match(/^\s*/)[0].length;
+    if (next <= indent) return i;
+  }
+  return lines.length;
+}
+
+function scanDefinitions(text, language) {
+  const lines = text.split('\n');
+  const out = [];
+  const classStack = [];
+  const push = (kind, name, startIdx, endLine) => {
+    const enclosing = classStack.length ? classStack[classStack.length - 1].name : '';
+    const qualified = enclosing && (kind === 'method' || kind === 'function' || kind === 'class') ? `${enclosing}.${name}` : name;
+    out.push({ name: qualified, kind, startLine: startIdx + 1, endLine });
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    while (classStack.length && i + 1 > classStack[classStack.length - 1].endLine) classStack.pop();
+
+    let m;
+    if (language === 'go') {
+      m = line.match(/^func\s+\(\s*\w+\s+\*?(\w+)\s*\)\s+(\w+)\s*\(/);
+      if (m) {
+        out.push({ name: `${m[1]}.${m[2]}`, kind: 'method', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
+        continue;
+      }
+      m = line.match(/^func\s+(\w+)\s*\(/);
+      if (m) out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
+    } else if (language === 'javascript' || language === 'typescript') {
+      m = line.match(/^(?:export\s+)?(?:async\s+)?function\s+(\w+)\s*\(/);
+      if (m) {
+        out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
+        continue;
+      }
+      m = line.match(/^module\.exports\.(\w+)\s*=/);
+      if (m) {
+        out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
+        continue;
+      }
+      m = line.match(/^const\s+(\w+)\s*=\s*new\s+Proxy\b/);
+      if (m) classStack.push({ name: m[1], endLine: lineEndByBraces(lines, i) });
+      m = line.match(/^\s+(\w+)\s*\([^)]*\)\s*\{/);
+      if (m && !['if', 'for', 'while', 'switch', 'catch', 'function'].includes(m[1])) {
+        const enclosing = classStack.length ? classStack[classStack.length - 1].name : '';
+        const kind = enclosing ? 'function' : 'function';
+        const name = enclosing ? `${enclosing}.${m[1]}` : m[1];
+        out.push({ name, kind, startLine: i + 1, endLine: lineEndByBraces(lines, i) });
+      }
+    } else if (language === 'csharp' || language === 'cpp' || language === 'kotlin') {
+      m = line.match(/\b(?:class|struct)\s+(\w+)/);
+      if (m) {
+        const endLine = lineEndByBraces(lines, i);
+        const enclosing = classStack.length ? classStack[classStack.length - 1].name : '';
+        const name = enclosing ? `${enclosing}.${m[1]}` : m[1];
+        out.push({ name, kind: 'class', startLine: i + 1, endLine });
+        classStack.push({ name, endLine });
+        continue;
+      }
+      m = line.match(/^\s*(?:public|private|protected|internal|override|async|static|virtual|fun|Status|void|int|Task<[^>]+>|[\w.<>,]+)\s+(\w+)\s*\(/);
+      if (language === 'kotlin') m = line.match(/^\s*(?:fun)\s+(\w+)\s*\(/);
+      if (language === 'cpp') m = line.match(/^\s*(?:Status|void|double|int)\s+(\w+)\s*\(/);
+      if (m && !['if', 'for', 'while', 'switch'].includes(m[1])) {
+        const kind = classStack.length ? 'method' : 'function';
+        push(kind, m[1], i, lineEndByBraces(lines, i));
+      }
+    } else if (language === 'ruby') {
+      m = line.match(/^\s*def\s+(\w+)/);
+      if (m) out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByIndent(lines, i) });
+    } else if (language === 'rust') {
+      m = line.match(/^\s*(?:pub\s+)?(?:async\s+)?fn\s+(\w+)\s*\(/);
+      if (m) out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
+    } else if (language === 'php') {
+      m = line.match(/^\s*function\s+(\w+)\s*\(/);
+      if (m) out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
+    }
+  }
+  return out;
+}
+
+function isCommentOrBlank(line, language) {
+  const t = line.trim();
+  if (!t) return true;
+  if (language === 'python' || language === 'ruby') return t.startsWith('#');
+  if (language === 'php') return t.startsWith('#') || t.startsWith('//') || t.startsWith('/*') || t.startsWith('*');
+  return t.startsWith('//') || t.startsWith('/*') || t.startsWith('*') || t.startsWith('*/');
+}
+
+function fileChangeIsCommentOnly(file, afterText, beforeText, language) {
+  const afterLines = (afterText || '').split('\n');
+  const beforeLines = (beforeText || '').split('\n');
+  for (const n of file.changedLines) {
+    if (afterLines[n - 1] == null || !isCommentOrBlank(afterLines[n - 1], language)) return false;
+  }
+  for (const n of file.removedLines || []) {
+    if (beforeLines[n - 1] == null || !isCommentOrBlank(beforeLines[n - 1], language)) return false;
+  }
+  return file.changedLines.size + (file.removedLines?.size || 0) + file.removedAt.size > 0;
 }
 
 export function definitionsOf(root, language) {
   const kinds = DEFINITION_TYPES[language];
   if (!kinds) return [];
   const out = [];
-  const walk = (node) => {
+  const walk = (node, enclosing) => {
     const kind = kinds.get(node.type);
-    if (kind && node.name) out.push({ name: node.name, kind, startLine: node.startLine, endLine: node.endLine });
-    for (const child of node.children || []) walk(child);
+    let next = enclosing;
+    if (kind && node.name) {
+      const resolvedKind = language === 'python' && kind === 'function' && enclosing ? 'method' : kind;
+      const name = enclosing ? `${enclosing}.${node.name}` : node.name;
+      out.push({ name, kind: resolvedKind, startLine: node.startLine, endLine: node.endLine });
+      if (resolvedKind === 'class' || resolvedKind === 'interface' || resolvedKind === 'enum') next = name;
+    }
+    for (const child of node.children || []) walk(child, next);
   };
-  walk(root);
+  walk(root, '');
   return out;
 }
 
+function parseRoot(parse, text, language) {
+  const root = parse(text, language);
+  if (!root || root.hasError) throw new Error('parse error');
+  return root;
+}
+
 // diffFiles: output of parseDiff. sourceFor(path) -> post-change text or null.
-// parse(text, language) -> normalized root (throws or hasError on failure), or null when no parser exists.
-export function buildChangedSymbols({ diffFiles, sourceFor, parse }) {
+// beforeFor(path) -> pre-change text or null. parse(text, language) -> normalized root.
+export function buildChangedSymbols({ diffFiles, sourceFor, beforeFor = null, parse }) {
   const symbols = [];
   const failures = [];
   let analyzed = 0;
@@ -88,30 +239,44 @@ export function buildChangedSymbols({ diffFiles, sourceFor, parse }) {
     const language = languageOf(f.path);
     if (!language || f.changedLines.size + f.removedAt.size === 0) continue;
     analyzed++;
-    if (!parse) {
-      failures.push({ path: f.path, reason: 'parser unavailable' });
-      continue;
-    }
     const text = sourceFor(f.path);
     if (text == null) {
       failures.push({ path: f.path, reason: 'source unavailable' });
       continue;
     }
-    let root;
+    const beforeText = beforeFor?.(f.path) ?? null;
+    if (fileChangeIsCommentOnly(f, text, beforeText, language)) continue;
+    const useTreeSitter = TREE_SITTER_LANGUAGES.has(language);
+    if (useTreeSitter && !parse) {
+      failures.push({ path: f.path, reason: 'parser unavailable' });
+      continue;
+    }
+    let defs;
+    let beforeDefs = [];
+    let beforeNames = null;
     try {
-      root = parse(text, language);
+      defs = useTreeSitter ? definitionsOf(parseRoot(parse, text, language), language) : scanDefinitions(text, language);
+      if (beforeText != null) {
+        beforeDefs = useTreeSitter ? definitionsOf(parseRoot(parse, beforeText, language), language) : scanDefinitions(beforeText, language);
+        beforeNames = new Set(beforeDefs.map((d) => `${d.kind}:${d.name}`));
+      }
     } catch (err) {
       failures.push({ path: f.path, reason: err.message });
       continue;
     }
-    if (!root || root.hasError) {
-      failures.push({ path: f.path, reason: 'parse error' });
-      continue;
-    }
+    const afterNames = new Set(defs.map((d) => `${d.kind}:${d.name}`));
     const touched = [...f.changedLines, ...f.removedAt];
-    for (const d of definitionsOf(root, language)) {
+    for (const d of defs) {
       if (touched.some((l) => l >= d.startLine && l <= d.endLine)) {
-        symbols.push({ path: f.path, language, name: d.name, kind: d.kind, startLine: d.startLine, endLine: d.endLine });
+        const change = beforeNames && !beforeNames.has(`${d.kind}:${d.name}`) ? 'added' : 'modified';
+        symbols.push({ path: f.path, language, name: d.name, kind: d.kind, change, startLine: d.startLine, endLine: d.endLine });
+      }
+    }
+    for (const d of beforeDefs) {
+      const key = `${d.kind}:${d.name}`;
+      if (afterNames.has(key)) continue;
+      if ([...(f.removedLines || [])].some((l) => l >= d.startLine && l <= d.endLine)) {
+        symbols.push({ path: f.path, language, name: d.name, kind: d.kind, change: 'removed', startLine: d.startLine, endLine: d.endLine });
       }
     }
   }
