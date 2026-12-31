@@ -1,0 +1,11 @@
+{
+  "id": "hold-kotlin-fraud-extension",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "kotlin"
+  ],
+  "case": "Kotlin extension function plus caller",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

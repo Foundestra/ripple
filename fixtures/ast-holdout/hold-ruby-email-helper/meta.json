@@ -1,0 +1,11 @@
+{
+  "id": "hold-ruby-email-helper",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "ruby"
+  ],
+  "case": "new helper plus caller whose own code changed",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

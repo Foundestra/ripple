@@ -1,0 +1,13 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/product-catalog/opamp.go",
+      "language": "go",
+      "kind": "function",
+      "name": "startOpAMPClient",
+      "change": "modified",
+      "service": "product-catalog"
+    }
+  ]
+}

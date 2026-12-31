@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/shipping/src/shipping_service/quote.rs",
+      "language": "rust",
+      "kind": "method",
+      "name": "Quote.fmt",
+      "change": "modified",
+      "service": "shipping"
+    },
+    {
+      "file": "src/shipping/src/shipping_service/quote.rs",
+      "language": "rust",
+      "kind": "class",
+      "name": "Quote",
+      "change": "modified",
+      "service": "shipping"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/quote/src/Application/Settings/Settings.php",
+      "language": "php",
+      "kind": "method",
+      "name": "Settings.get",
+      "change": "modified",
+      "service": "quote"
+    },
+    {
+      "file": "src/quote/src/Application/Settings/Settings.php",
+      "language": "php",
+      "kind": "class",
+      "name": "Settings",
+      "change": "modified",
+      "service": "quote"
+    }
+  ]
+}

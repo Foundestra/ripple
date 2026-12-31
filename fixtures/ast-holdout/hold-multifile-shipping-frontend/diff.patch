@@ -1,0 +1,24 @@
+diff --git a/src/shipping/src/shipping_service/quote.rs b/src/shipping/src/shipping_service/quote.rs
+--- a/src/shipping/src/shipping_service/quote.rs
++++ b/src/shipping/src/shipping_service/quote.rs
+@@ -89,7 +89,7 @@
+ }
+ 
+ pub fn create_quote_from_float(value: f64) -> Quote {
+-    let total_cents = (value * 100_f64).round() as u64;
++    let total_cents = (value * 100_f64).round() as u64; // keep cent rounding explicit
+     Quote {
+         dollars: total_cents / 100,
+         cents: (total_cents % 100) as u32,
+diff --git a/src/frontend/gateways/rpc/Currency.gateway.ts b/src/frontend/gateways/rpc/Currency.gateway.ts
+--- a/src/frontend/gateways/rpc/Currency.gateway.ts
++++ b/src/frontend/gateways/rpc/Currency.gateway.ts
+@@ -11,7 +11,7 @@
+ const CurrencyGateway = () => ({
+   convert(from: Money, toCode: string) {
+     return new Promise<Money>((resolve, reject) =>
+-      client.convert({ from, toCode }, (error, response) => (error ? reject(error) : resolve(response)))
++      client.convert({ from, toCode }, (error, response) => (error ? reject(error) : resolve(response!)))
+     );
+   },
+   getSupportedCurrencies() {

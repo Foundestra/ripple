@@ -21,6 +21,7 @@
     "experiment": "node src/cli.js experiment",
     "webhook:replay": "node scripts/replay-webhook.js",
     "eval:ast": "node scripts/eval-ast.js",
+    "eval:ast:holdout": "node scripts/eval-ast.js --set holdout",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {

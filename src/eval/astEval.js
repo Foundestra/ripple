@@ -84,6 +84,26 @@ export function scoreResults(results) {
   return { total, matched, percent };
 }
 
+export function scoreNonEmptyResults(results) {
+  return scoreResults((results || []).filter((r) => (r.expected || []).length > 0));
+}
+
+const AST_FIXTURE_SETS = {
+  tuning: ['fixtures', 'ast'],
+  ast: ['fixtures', 'ast'],
+  holdout: ['fixtures', 'ast-holdout'],
+  'ast-holdout': ['fixtures', 'ast-holdout'],
+};
+
+export function resolveAstFixturesDir(root, setName = 'tuning') {
+  const key = String(setName || 'tuning').trim().toLowerCase();
+  const parts = AST_FIXTURE_SETS[key];
+  if (!parts) {
+    throw new Error(`unknown AST eval set "${setName}"; use tuning or holdout`);
+  }
+  return path.join(root, ...parts);
+}
+
 export function formatPercent(percent) {
   return `${percent.toFixed(1)}%`;
 }
@@ -110,10 +130,15 @@ export async function runAstEval({
       failures: extracted.failures,
     });
   }
-  return { results, score: scoreResults(results), parserAvailable: !!loadedParse };
+  return {
+    results,
+    score: scoreResults(results),
+    nonEmptyScore: scoreNonEmptyResults(results),
+    parserAvailable: !!loadedParse,
+  };
 }
 
-export function formatEvalReport({ results, score, parserAvailable }) {
+export function formatEvalReport({ results, score, nonEmptyScore, parserAvailable }) {
   const lines = [];
   if (!parserAvailable) {
     lines.push('note: Tree-sitter parser unavailable; Java/Python fixtures extract an empty set until native bindings install.');
@@ -126,5 +151,9 @@ export function formatEvalReport({ results, score, parserAvailable }) {
     }
   }
   lines.push(`AST exact match: ${formatPercent(score.percent)} (${score.matched}/${score.total})`);
+  const nonempty = nonEmptyScore ?? scoreNonEmptyResults(results);
+  lines.push(
+    `AST exact match (expected ≥1 symbol): ${formatPercent(nonempty.percent)} (${nonempty.matched}/${nonempty.total})`,
+  );
   return lines.join('\n');
 }

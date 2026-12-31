@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/cart/src/cartstore/ValkeyCartStore.cs",
+      "language": "csharp",
+      "kind": "method",
+      "name": "ValkeyCartStore.GetCartAsync",
+      "change": "modified",
+      "service": "cart"
+    },
+    {
+      "file": "src/cart/src/cartstore/ValkeyCartStore.cs",
+      "language": "csharp",
+      "kind": "class",
+      "name": "ValkeyCartStore",
+      "change": "modified",
+      "service": "cart"
+    }
+  ]
+}

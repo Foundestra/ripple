@@ -1,0 +1,23 @@
+diff --git a/src/email/email_server.rb b/src/email/email_server.rb
+--- a/src/email/email_server.rb
++++ b/src/email/email_server.rb
+@@ -58,6 +58,10 @@
+   OpenTelemetry::Trace.current_span.record_exception(env['sinatra.error'])
+ end
+ 
++def confirmation_subject
++  "Your confirmation email"
++end
++
+ def send_email(data)
+   # create and start a manual span
+   tracer = OpenTelemetry.tracer_provider.tracer('email')
+@@ -73,7 +77,7 @@
+     Pony.mail(
+       to:       data.email,
+       from:     "noreply@example.com",
+-      subject:  "Your confirmation email",
++      subject:  confirmation_subject,
+       body:     confirmation_content + " " * whitespace_length,
+       via:      :test
+     )

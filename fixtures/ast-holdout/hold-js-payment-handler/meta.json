@@ -1,0 +1,11 @@
+{
+  "id": "hold-js-payment-handler",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "javascript"
+  ],
+  "case": "named async function body",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

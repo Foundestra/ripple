@@ -1,0 +1,13 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/accounting/Entities.cs",
+      "language": "csharp",
+      "kind": "class",
+      "name": "ShippingEntity",
+      "change": "modified",
+      "service": "accounting"
+    }
+  ]
+}

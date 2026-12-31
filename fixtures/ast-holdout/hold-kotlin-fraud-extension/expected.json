@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/fraud-detection/src/main/kotlin/frauddetection/main.kt",
+      "language": "kotlin",
+      "kind": "function",
+      "name": "main",
+      "change": "modified",
+      "service": "fraud-detection"
+    },
+    {
+      "file": "src/fraud-detection/src/main/kotlin/frauddetection/main.kt",
+      "language": "kotlin",
+      "kind": "function",
+      "name": "isHighValue",
+      "change": "added",
+      "service": "fraud-detection"
+    }
+  ]
+}

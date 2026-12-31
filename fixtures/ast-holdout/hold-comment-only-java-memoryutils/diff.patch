@@ -1,0 +1,11 @@
+diff --git a/src/ad/src/main/java/oteldemo/problempattern/MemoryUtils.java b/src/ad/src/main/java/oteldemo/problempattern/MemoryUtils.java
+--- a/src/ad/src/main/java/oteldemo/problempattern/MemoryUtils.java
++++ b/src/ad/src/main/java/oteldemo/problempattern/MemoryUtils.java
+@@ -37,6 +37,7 @@
+     *         If no max heap is set, the method returns -1.0.
+     */
+     public double getHeapUsage() {
++        // Read the current heap snapshot from the MXBean.
+         MemoryUsage heapProps = memoryBean.getHeapMemoryUsage();
+         long heapUsed = heapProps.getUsed();
+         long heapMax = heapProps.getMax();

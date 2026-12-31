@@ -1,0 +1,11 @@
+{
+  "id": "hold-rust-shipping-display-impl",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "rust"
+  ],
+  "case": "Rust impl method",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

@@ -1,0 +1,12 @@
+diff --git a/src/checkout/kafka/producer.go b/src/checkout/kafka/producer.go
+--- a/src/checkout/kafka/producer.go
++++ b/src/checkout/kafka/producer.go
+@@ -61,7 +61,7 @@
+ 	// We will log to STDOUT if we're not able to produce messages.
+ 	go func() {
+ 		for err := range producer.Errors() {
+-			logger.Error(fmt.Sprintf("Failed to write message: %+v", err))
++			logger.Error(fmt.Sprintf("Failed to write Kafka message: %+v", err))
+ 
+ 		}
+ 	}()

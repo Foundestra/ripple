@@ -1,0 +1,11 @@
+{
+  "id": "hold-python-loadgen-browse-decorator",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "python"
+  ],
+  "case": "decorated class method",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

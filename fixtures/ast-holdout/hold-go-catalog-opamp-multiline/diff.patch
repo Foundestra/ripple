@@ -1,0 +1,24 @@
+diff --git a/src/product-catalog/opamp.go b/src/product-catalog/opamp.go
+--- a/src/product-catalog/opamp.go
++++ b/src/product-catalog/opamp.go
+@@ -75,7 +75,10 @@
+ 	return &opAMPIdentity{instanceUID: instanceUID}, nil
+ }
+ 
+-func startOpAMPClient(ctx context.Context, identity *opAMPIdentity) (client.OpAMPClient, error) {
++func startOpAMPClient(
++	ctx context.Context,
++	identity *opAMPIdentity,
++) (client.OpAMPClient, error) {
+ 	endpoint := os.Getenv(opAMPServerEndpointEnv)
+ 	if endpoint == "" || identity == nil {
+ 		return nil, nil
+@@ -88,7 +91,7 @@
+ 		resource.WithContainer(),
+ 	)
+ 	if err != nil {
+-		logger.Warn("Built partial resource for OpAMP", slog.Any("error", err))
++		logger.Warn("Built partial resource attributes for OpAMP", slog.Any("error", err))
+ 	}
+ 	if res == nil {
+ 		res = resource.Empty()

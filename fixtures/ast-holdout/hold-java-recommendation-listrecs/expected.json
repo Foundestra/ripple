@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/recommendation/src/main/java/oteldemo/recommendation/RecommendationService.java",
+      "language": "java",
+      "kind": "method",
+      "name": "RecommendationService.listRecommendations",
+      "change": "modified",
+      "service": "recommendation"
+    },
+    {
+      "file": "src/recommendation/src/main/java/oteldemo/recommendation/RecommendationService.java",
+      "language": "java",
+      "kind": "class",
+      "name": "RecommendationService",
+      "change": "modified",
+      "service": "recommendation"
+    }
+  ]
+}

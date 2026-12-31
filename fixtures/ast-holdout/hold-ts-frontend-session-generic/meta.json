@@ -1,0 +1,11 @@
+{
+  "id": "hold-ts-frontend-session-generic",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "typescript"
+  ],
+  "case": "generic method on factory object",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

@@ -1,0 +1,13 @@
+diff --git a/src/shipping/src/shipping_service/quote.rs b/src/shipping/src/shipping_service/quote.rs
+--- a/src/shipping/src/shipping_service/quote.rs
++++ b/src/shipping/src/shipping_service/quote.rs
+@@ -98,7 +98,8 @@
+ 
+ impl fmt::Display for Quote {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+-        write!(f, "{}.{:02}", self.dollars, self.cents)
++        write!(f, "{}.{:02}", self.dollars, self.cents)?;
++        Ok(())
+     }
+ }
+ 

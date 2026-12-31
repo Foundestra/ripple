@@ -1,0 +1,12 @@
+diff --git a/src/accounting/Entities.cs b/src/accounting/Entities.cs
+--- a/src/accounting/Entities.cs
++++ b/src/accounting/Entities.cs
+@@ -27,7 +27,7 @@
+ 
+     public required string Country { get; set; }
+ 
+-    public required string ZipCode { get; set; }
++    public required string ZipCode { get; set; } = "";
+ 
+     public required string OrderId { get; set; }
+ }

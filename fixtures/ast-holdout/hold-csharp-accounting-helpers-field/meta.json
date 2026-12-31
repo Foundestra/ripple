@@ -1,0 +1,11 @@
+{
+  "id": "hold-csharp-accounting-helpers-field",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "csharp"
+  ],
+  "case": "class field outside any method",
+  "notes": "Hold-out fixture. Loop must never tune on or edit fixtures/ast-holdout/."
+}

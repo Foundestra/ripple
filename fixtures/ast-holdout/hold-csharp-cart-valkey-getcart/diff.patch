@@ -1,0 +1,12 @@
+diff --git a/src/cart/src/cartstore/ValkeyCartStore.cs b/src/cart/src/cartstore/ValkeyCartStore.cs
+--- a/src/cart/src/cartstore/ValkeyCartStore.cs
++++ b/src/cart/src/cartstore/ValkeyCartStore.cs
+@@ -220,7 +220,7 @@
+             }
+ 
+             // We decided to return empty cart in cases when user wasn't in the cache before
+-            return new Oteldemo.Cart();
++            return new Oteldemo.Cart { UserId = userId };
+         }
+         catch (Exception ex)
+         {
