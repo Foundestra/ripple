@@ -1,0 +1,13 @@
+{
+  "id": "pr-otel-29",
+  "status": "DRAFT",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 29,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/29",
+  "title": "chore(deps-dev): bump markdownlint-cli from 0.49.1 to 0.50.0",
+  "languages": [
+    "javascript-manifest"
+  ],
+  "notes": "root package.json and package-lock.json only. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

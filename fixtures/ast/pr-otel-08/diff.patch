@@ -1,0 +1,45 @@
+diff --git a/src/agent/requirements.in b/src/agent/requirements.in
+index 6f13a852..83e396b6 100644
+--- a/src/agent/requirements.in
++++ b/src/agent/requirements.in
+@@ -2,8 +2,8 @@ requests==2.34.2
+ traceloop-sdk==0.62.4
+ python-dotenv==1.2.4
+ httpx==0.28.1
+-langchain_openai==1.7.0
+-langchain==1.4.4
++langchain_openai==1.7.1
++langchain==1.4.5
+ langgraph-prebuilt==1.1.0
+ mcp==1.30.0
+ fastmcp==3.4.7
+diff --git a/src/agent/requirements.txt b/src/agent/requirements.txt
+index a29602d9..cd1ed6d1 100644
+--- a/src/agent/requirements.txt
++++ b/src/agent/requirements.txt
+@@ -1301,9 +1301,9 @@ keyring==25.7.0 \
+     --hash=sha256:be4a0b195f149690c166e850609a477c532ddbfbaed96a404d4e43f8d5e2689f \
+     --hash=sha256:fe01bd85eb3f8fb3dd0405defdeac9a5b4f6f0439edbb3149577f244a2e8245b
+     # via py-key-value-aio
+-langchain==1.4.4 \
+-    --hash=sha256:2fd27e9a2d54ebcd915ac5ea51d79c772e020567ef6c6a76678182055489b804 \
+-    --hash=sha256:baac6e13c08460e1decd0e60061b9a87c07135f1c977424040b0b57ff7bc7887
++langchain==1.4.5 \
++    --hash=sha256:0879b85a79d7fbc89fc91f6c65c9fa573f03f4d9458e6b5b3c50c717868bd79f \
++    --hash=sha256:e99b9bd3b1203a475f627ba970ede2b1263fa4e52154b6c3660b4c3ee1bf73c8
+     # via -r requirements.in
+ langchain-core==1.6.10 \
+     --hash=sha256:14341bdd8b42d0dd9a53dbbcd8b0599ab47b0c718c7caa12e3eb5c50b32cffcb \
+@@ -1320,9 +1320,9 @@ langchain-mcp-adapters==0.3.2 \
+     --hash=sha256:094e6b3096dbcc408417d5722f6915f164772e50c502ae3d8989405bf12c3c84 \
+     --hash=sha256:61cd1a09597adb619a9bafb0642938ffc2a9463d699a753f7af0420ea46c381a
+     # via -r requirements.in
+-langchain-openai==1.7.0 \
+-    --hash=sha256:7df2db16d32320ba563b7e4291a71ec6bf7b0ea8a5369ed2a0501d74928ea6d0 \
+-    --hash=sha256:a4d319385019c010c579b39e8951e4d5ededeacf94cd9c79162f4cb7ecba50fb
++langchain-openai==1.7.1 \
++    --hash=sha256:e65f2da39199a8e155fb6ae732e0aea208a01da2710a5da701d5e1a116195fcf \
++    --hash=sha256:f9fa064c576911ff8d7c6566003bffb7eb5682c43d48407310d9de6b955f5496
+     # via -r requirements.in
+ langchain-protocol==0.0.19 \
+     --hash=sha256:4cdf879a492a35980fd859ae792d3c65458ccaae504e183c9a10d7eac1f0720f \

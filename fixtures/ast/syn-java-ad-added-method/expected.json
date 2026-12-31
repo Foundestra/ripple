@@ -1,0 +1,13 @@
+{
+  "status": "DRAFT",
+  "symbols": [
+    {
+      "file": "src/ad/src/main/java/oteldemo/AdService.java",
+      "language": "java",
+      "kind": "method",
+      "name": "AdService.adsToServe",
+      "change": "added",
+      "service": "ad"
+    }
+  ]
+}

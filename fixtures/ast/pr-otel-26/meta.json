@@ -1,0 +1,13 @@
+{
+  "id": "pr-otel-26",
+  "status": "DRAFT",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 26,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/26",
+  "title": "Bump the \"src-accounting\" group with 1 update across multiple ecosystems",
+  "languages": [
+    "dockerfile"
+  ],
+  "notes": "src/accounting/Dockerfile only. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

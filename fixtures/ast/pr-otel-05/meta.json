@@ -1,0 +1,13 @@
+{
+  "id": "pr-otel-05",
+  "status": "DRAFT",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 5,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/5",
+  "title": "Bump the \"src-email\" group with 1 update across multiple ecosystems",
+  "languages": [
+    "ruby-manifest"
+  ],
+  "notes": "Gemfile and Gemfile.lock only. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

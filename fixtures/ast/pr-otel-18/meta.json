@@ -1,0 +1,13 @@
+{
+  "id": "pr-otel-18",
+  "status": "DRAFT",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 18,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/18",
+  "title": "Bump the \"src-quote\" group with 1 update across multiple ecosystems",
+  "languages": [
+    "php-manifest"
+  ],
+  "notes": "src/quote/composer.json only. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

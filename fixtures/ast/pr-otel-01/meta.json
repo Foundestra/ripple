@@ -1,0 +1,13 @@
+{
+  "id": "pr-otel-01",
+  "status": "DRAFT",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 1,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/1",
+  "title": "chore(deps): bump envoyproxy/envoy from v1.39.3 to v1.39.4 in /src/frontend-proxy",
+  "languages": [
+    "dockerfile"
+  ],
+  "notes": "src/frontend-proxy/Dockerfile only. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

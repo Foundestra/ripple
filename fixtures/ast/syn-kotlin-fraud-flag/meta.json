@@ -1,0 +1,11 @@
+{
+  "id": "syn-kotlin-fraud-flag",
+  "status": "DRAFT",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "kotlin"
+  ],
+  "case": "modified function body",
+  "notes": "Synthetic but realistic edit against real demo source. DRAFT label for human review."
+}

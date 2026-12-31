@@ -1,0 +1,13 @@
+{
+  "status": "DRAFT",
+  "symbols": [
+    {
+      "file": "src/checkout/main.go",
+      "language": "go",
+      "kind": "method",
+      "name": "checkout.PlaceOrder",
+      "change": "modified",
+      "service": "checkout"
+    }
+  ]
+}

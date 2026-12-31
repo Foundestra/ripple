@@ -1,0 +1,13 @@
+diff --git a/src/load-generator/Dockerfile b/src/load-generator/Dockerfile
+index 965a76c9..317cf57e 100644
+--- a/src/load-generator/Dockerfile
++++ b/src/load-generator/Dockerfile
+@@ -2,7 +2,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ 
+ 
+-FROM docker.io/library/python:3.15.0rc3-slim-bookworm@sha256:ea93de1a70a03fffd10ad8cfde8f4ba969fe2658f0578af02855d1d32f49e6c2 AS base
++FROM docker.io/library/python:3.15.0-slim-bookworm@sha256:122756f3fe72c4f5d3d71897888204ee85774bc79de952555b8a474e1d0a5d53 AS base
+ 
+ FROM base AS builder
+ RUN apt-get -qq update \

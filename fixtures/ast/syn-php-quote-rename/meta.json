@@ -1,0 +1,11 @@
+{
+  "id": "syn-php-quote-rename",
+  "status": "DRAFT",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "php"
+  ],
+  "case": "renamed symbol",
+  "notes": "Synthetic but realistic edit against real demo source. DRAFT label for human review."
+}

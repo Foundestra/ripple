@@ -1,0 +1,13 @@
+{
+  "id": "pr-otel-31",
+  "status": "DRAFT",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 31,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/31",
+  "title": "Bump the \"src-telemetry-docs\" group with 1 update across multiple ecosystems",
+  "languages": [
+    "python-manifest"
+  ],
+  "notes": "src/telemetry-docs/requirements.txt only; not in catalog.yaml. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

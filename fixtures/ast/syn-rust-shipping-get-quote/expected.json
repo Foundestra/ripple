@@ -1,0 +1,13 @@
+{
+  "status": "DRAFT",
+  "symbols": [
+    {
+      "file": "src/shipping/src/shipping_service.rs",
+      "language": "rust",
+      "kind": "function",
+      "name": "get_quote",
+      "change": "modified",
+      "service": "shipping"
+    }
+  ]
+}

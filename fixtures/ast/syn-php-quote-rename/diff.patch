@@ -1,0 +1,21 @@
+diff --git a/src/quote/app/routes.php b/src/quote/app/routes.php
+--- a/src/quote/app/routes.php
++++ b/src/quote/app/routes.php
+@@ -12,7 +12,7 @@
+ use Psr\Log\LoggerInterface;
+ use Slim\App;
+ 
+-function calculateQuote($jsonObject): float
++function computeQuote($jsonObject): float
+ {
+     $quote = 0.0;
+     $childSpan = Globals::tracerProvider()->getTracer('manual-instrumentation')
+@@ -55,7 +55,7 @@
+ 
+         $jsonObject = $request->getParsedBody();
+ 
+-        $data = calculateQuote($jsonObject);
++        $data = computeQuote($jsonObject);
+ 
+         $payload = json_encode($data);
+         $response->getBody()->write($payload);

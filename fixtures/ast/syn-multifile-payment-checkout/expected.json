@@ -1,0 +1,21 @@
+{
+  "status": "DRAFT",
+  "symbols": [
+    {
+      "file": "src/payment/charge.js",
+      "language": "javascript",
+      "kind": "function",
+      "name": "charge",
+      "change": "modified",
+      "service": "payment"
+    },
+    {
+      "file": "src/checkout/main.go",
+      "language": "go",
+      "kind": "method",
+      "name": "checkout.chargeCard",
+      "change": "modified",
+      "service": "checkout"
+    }
+  ]
+}

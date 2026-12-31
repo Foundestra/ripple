@@ -1,0 +1,13 @@
+{
+  "status": "DRAFT",
+  "symbols": [
+    {
+      "file": "src/fraud-detection/src/main/kotlin/frauddetection/main.kt",
+      "language": "kotlin",
+      "kind": "function",
+      "name": "getFeatureFlagValue",
+      "change": "modified",
+      "service": "fraud-detection"
+    }
+  ]
+}

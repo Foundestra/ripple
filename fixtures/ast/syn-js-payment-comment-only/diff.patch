@@ -1,0 +1,12 @@
+diff --git a/src/payment/charge.js b/src/payment/charge.js
+--- a/src/payment/charge.js
++++ b/src/payment/charge.js
+@@ -87,7 +87,7 @@
+       throw new Error(`The credit card (ending ${lastFourDigits}) expired on ${month}/${year}.`);
+     }
+ 
+-    // Do not charge synthetic requests.
++    // Skip charging synthetic requests.
+     if (syntheticRequest) {
+       span.setAttribute('demo.payment.charged', false);
+     } else {

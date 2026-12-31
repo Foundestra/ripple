@@ -1,0 +1,11 @@
+{
+  "id": "syn-go-catalog-getproduct-grpc",
+  "status": "DRAFT",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "go"
+  ],
+  "case": "gRPC handler change",
+  "notes": "Synthetic but realistic edit against real demo source. DRAFT label for human review."
+}

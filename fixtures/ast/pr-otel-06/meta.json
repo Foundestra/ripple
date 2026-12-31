@@ -1,0 +1,13 @@
+{
+  "id": "pr-otel-06",
+  "status": "DRAFT",
+  "source": "pull_request",
+  "repo": "Foundestra/opentelemetry-demo",
+  "pr": 6,
+  "url": "https://github.com/Foundestra/opentelemetry-demo/pull/6",
+  "title": "Bump the \"src-fraud-detection\" group with 1 update across multiple ecosystems",
+  "languages": [
+    "gradle"
+  ],
+  "notes": "src/fraud-detection/build.gradle.kts only. Expected changed-symbol set is empty because the diff does not edit functions, methods, or classes."
+}

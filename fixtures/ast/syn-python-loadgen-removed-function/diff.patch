@@ -1,0 +1,24 @@
+diff --git a/src/load-generator/locustfile.py b/src/load-generator/locustfile.py
+--- a/src/load-generator/locustfile.py
++++ b/src/load-generator/locustfile.py
+@@ -96,11 +96,6 @@
+ api.set_provider(OFREPProvider(base_url=base_url))
+ api.add_hooks([TracingHook()])
+ 
+-def get_flagd_value(FlagName):
+-    # Initialize OpenFeature
+-    client = api.get_client()
+-    return client.get_integer_value(FlagName, 0)
+-
+ categories = [
+     "binoculars",
+     "telescopes",
+@@ -228,7 +223,7 @@
+ 
+     @task(5)
+     def flood_home(self):
+-        flood_count = get_flagd_value("loadGeneratorFloodHomepage")
++        flood_count = 0
+         if flood_count > 0:
+             with self.tracer.start_as_current_span("user_flood_home",  context=context.get_current(), attributes={"demo.request.flood.count": flood_count}):
+                 logging.info(f"User flooding homepage {flood_count} times")

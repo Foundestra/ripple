@@ -1,0 +1,13 @@
+diff --git a/src/recommendation/build.gradle b/src/recommendation/build.gradle
+index 734a70bb..57646d75 100644
+--- a/src/recommendation/build.gradle
++++ b/src/recommendation/build.gradle
+@@ -18,7 +18,7 @@ group = "recommendation"
+ version = "0.1.0-SNAPSHOT"
+ 
+ // protoc-gen-grpc-java, kept at the gRPC version the Spring Boot BOM manages for the runtime
+-def grpcVersion = "1.84.2"
++def grpcVersion = "1.84.3"
+ def protocVersion = "4.36.2"
+ def opentelemetryInstrumentationVersion = "2.31.1"
+ def openFeatureSdkVersion = "1.23.0"

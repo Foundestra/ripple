@@ -1,0 +1,12 @@
+diff --git a/src/payment/charge.js b/src/payment/charge.js
+--- a/src/payment/charge.js
++++ b/src/payment/charge.js
+@@ -57,7 +57,7 @@
+     } = request.creditCard;
+     const currentMonth = new Date().getMonth() + 1;
+     const currentYear = new Date().getFullYear();
+-    const lastFourDigits = number.substr(-4);
++    const lastFourDigits = number.slice(-4);
+     const transactionId = uuidv4();
+ 
+     const card = cardValidator(number);
