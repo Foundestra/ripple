@@ -1,6 +1,6 @@
 {
   "id": "syn-csharp-accounting-class",
-  "status": "DRAFT",
+  "status": "REVIEWED",
   "source": "synthetic",
   "based_on": "Foundestra/opentelemetry-demo@main",
   "languages": [

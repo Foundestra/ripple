@@ -1,11 +1,19 @@
 {
-  "status": "DRAFT",
+  "status": "REVIEWED",
   "symbols": [
     {
       "file": "src/cart/src/services/CartService.cs",
       "language": "csharp",
       "kind": "method",
       "name": "CartService.AddItem",
+      "change": "modified",
+      "service": "cart"
+    },
+    {
+      "file": "src/cart/src/services/CartService.cs",
+      "language": "csharp",
+      "kind": "class",
+      "name": "CartService",
       "change": "modified",
       "service": "cart"
     }

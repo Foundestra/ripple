@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT",
+  "status": "REVIEWED",
   "symbols": [
     {
       "file": "src/email/email_server.rb",

@@ -16,7 +16,7 @@ import {
 const fixturesDir = path.join(ROOT, 'fixtures', 'ast');
 const dataDir = path.join(ROOT, 'data');
 
-test('symbolKey and compareSymbolSets require an exact match on the six label fields', () => {
+test('symbolKey and compareSymbolSets require an exact match on the label fields', () => {
   const a = { file: 'a.py', language: 'python', kind: 'function', name: 'f', change: 'modified', service: 'ad' };
   const b = { ...a };
   const c = { ...a, change: 'added' };
@@ -27,6 +27,28 @@ test('symbolKey and compareSymbolSets require an exact match on the six label fi
   assert.equal(compareSymbolSets([a], []), false);
 });
 
+test('compareSymbolSets treats a rename as renamed with old_name, not remove+add', () => {
+  const renamed = {
+    file: 'src/quote/app/routes.php',
+    language: 'php',
+    kind: 'function',
+    name: 'computeQuote',
+    old_name: 'calculateQuote',
+    change: 'renamed',
+    service: 'quote',
+  };
+  const same = { ...renamed };
+  const wrongOld = { ...renamed, old_name: 'quoteTotal' };
+  const asRemoveAdd = [
+    { file: renamed.file, language: 'php', kind: 'function', name: 'calculateQuote', change: 'removed', service: 'quote' },
+    { file: renamed.file, language: 'php', kind: 'function', name: 'computeQuote', change: 'added', service: 'quote' },
+  ];
+  assert.equal(compareSymbolSets([renamed], [same]), true);
+  assert.equal(compareSymbolSets([renamed], [wrongOld]), false);
+  assert.equal(compareSymbolSets(asRemoveAdd, [renamed]), false);
+  assert.equal(compareSymbolSets([renamed], asRemoveAdd), false);
+});
+
 test('scoreResults reports matched count and percentage', () => {
   const score = scoreResults([{ pass: true }, { pass: false }, { pass: true }, { pass: true }]);
   assert.equal(score.matched, 3);
@@ -34,7 +56,7 @@ test('scoreResults reports matched count and percentage', () => {
   assert.equal(score.percent, 75);
 });
 
-test('listAstFixtures loads every DRAFT fixture with a diff and expected symbols array', () => {
+test('listAstFixtures loads every REVIEWED fixture with a diff and expected symbols array', () => {
   const fixtures = listAstFixtures(fixturesDir);
   assert.ok(fixtures.length >= 39, `expected about 24 real + 15 synthetic fixtures, got ${fixtures.length}`);
   const real = fixtures.filter((f) => f.meta.source === 'pull_request');
@@ -42,11 +64,17 @@ test('listAstFixtures loads every DRAFT fixture with a diff and expected symbols
   assert.equal(real.length, 24);
   assert.ok(synthetic.length >= 15);
   for (const fixture of fixtures) {
-    assert.equal(fixture.expected.status, 'DRAFT');
+    assert.equal(fixture.expected.status, 'REVIEWED');
     assert.ok(Array.isArray(fixture.expected.symbols));
     assert.ok(fixture.diff.includes('diff --git '));
   }
+  const rename = fixtures.find((f) => f.id === 'syn-php-quote-rename');
+  assert.equal(rename.expected.symbols.length, 1);
+  assert.equal(rename.expected.symbols[0].change, 'renamed');
+  assert.equal(rename.expected.symbols[0].old_name, 'calculateQuote');
+  assert.equal(rename.expected.symbols[0].name, 'computeQuote');
   assert.ok(fs.existsSync(path.join(fixturesDir, 'LABELS.md')));
+  assert.match(fs.readFileSync(path.join(fixturesDir, 'LABELS.md'), 'utf8'), /## Labeling rules/);
 });
 
 test('runAstEval scores a tiny fixture directory with a stub parser', async () => {
@@ -61,7 +89,7 @@ test('runAstEval scores a tiny fixture directory with a stub parser', async () =
   fs.writeFileSync(
     path.join(fixtureDir, 'expected.json'),
     JSON.stringify({
-      status: 'DRAFT',
+      status: 'REVIEWED',
       symbols: [{ file: 'src/ad/Ad.java', language: 'java', kind: 'method', name: 'ping', change: 'modified', service: 'ad' }],
     }),
   );

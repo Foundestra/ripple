@@ -8,7 +8,7 @@ import { parseDiff, buildChangedSymbols, languageOf } from '../adapters/static/c
 import { loadTreeSitterParse } from '../adapters/static/staticImports.js';
 import { loadCatalog } from '../adapters/catalog.js';
 
-export const SYMBOL_FIELDS = ['file', 'language', 'kind', 'name', 'change', 'service'];
+export const SYMBOL_FIELDS = ['file', 'language', 'kind', 'name', 'change', 'service', 'old_name'];
 
 export function symbolKey(symbol) {
   return SYMBOL_FIELDS.map((field) => String(symbol?.[field] ?? '')).join('\0');
@@ -16,13 +16,15 @@ export function symbolKey(symbol) {
 
 export function normalizeSymbol(raw, catalog) {
   const file = raw.file || raw.path || '';
+  const change = raw.change || '';
   return {
     file,
     language: raw.language || languageOf(file) || '',
     kind: raw.kind || '',
     name: raw.name || '',
-    change: raw.change || '',
+    change,
     service: raw.service ?? catalog?.serviceForPath(file) ?? '',
+    old_name: change === 'renamed' ? raw.old_name || raw.oldName || '' : '',
   };
 }
 

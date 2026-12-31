@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT",
+  "status": "REVIEWED",
   "symbols": [
     {
       "file": "src/load-generator/locustfile.py",
@@ -14,6 +14,14 @@
       "language": "python",
       "kind": "method",
       "name": "WebsiteUser.flood_home",
+      "change": "modified",
+      "service": "load-generator"
+    },
+    {
+      "file": "src/load-generator/locustfile.py",
+      "language": "python",
+      "kind": "class",
+      "name": "WebsiteUser",
       "change": "modified",
       "service": "load-generator"
     }

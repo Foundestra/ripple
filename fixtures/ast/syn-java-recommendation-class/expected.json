@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT",
+  "status": "REVIEWED",
   "symbols": [
     {
       "file": "src/recommendation/src/main/java/oteldemo/recommendation/RecommendationService.java",

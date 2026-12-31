@@ -1,21 +1,14 @@
 {
-  "status": "DRAFT",
+  "status": "REVIEWED",
   "symbols": [
     {
       "file": "src/quote/app/routes.php",
       "language": "php",
       "kind": "function",
-      "name": "calculateQuote",
-      "change": "removed",
-      "service": "quote"
-    },
-    {
-      "file": "src/quote/app/routes.php",
-      "language": "php",
-      "kind": "function",
       "name": "computeQuote",
-      "change": "added",
-      "service": "quote"
+      "change": "renamed",
+      "service": "quote",
+      "old_name": "calculateQuote"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT",
+  "status": "REVIEWED",
   "symbols": [
     {
       "file": "src/fraud-detection/src/main/kotlin/frauddetection/main.kt",

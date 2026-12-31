@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT",
+  "status": "REVIEWED",
   "symbols": [
     {
       "file": "src/frontend/gateways/Api.gateway.ts",
