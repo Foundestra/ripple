@@ -211,3 +211,69 @@ test('tree-sitter java parser extracts imports when bindings are installed', { s
   assert.equal(root.hasError, false);
   assert.deepEqual(importsOf(root, 'java'), ['com.acme.pay.Charge']);
 });
+
+test('methods record their enclosing class, impl, trait, or struct', { skip: (await loadTreeSitterParse()) ? false : 'tree-sitter bindings not installed' }, async () => {
+  const parse = await loadTreeSitterParse();
+  const cases = [
+    {
+      file: 'Cart.java',
+      source: 'class Cart {\n  void addItem() {\n    int x = 1;\n  }\n}\n',
+      expect: ['Cart', 'Cart.addItem'],
+    },
+    {
+      file: 'cart.cs',
+      source: 'class CartService {\n  public override async Task<Empty> AddItem() {\n    int x = 1;\n  }\n}\n',
+      expect: ['CartService', 'CartService.AddItem'],
+    },
+    {
+      file: 'cart.cpp',
+      source: 'class CurrencyService {\n  void Convert() {\n    int x = 1;\n  }\n};\n',
+      expect: ['CurrencyService', 'CurrencyService.Convert'],
+    },
+    {
+      file: 'cart.go',
+      source: 'package cart\ntype checkout struct{}\nfunc (c *checkout) PlaceOrder() {\n  x := 1\n}\n',
+      expect: ['checkout.PlaceOrder'],
+    },
+    {
+      file: 'cart.rs',
+      source: 'struct Quote;\nimpl Quote {\n    fn fmt(&self) {\n        let x = 1;\n    }\n}\n',
+      expect: ['Quote', 'Quote.fmt'],
+    },
+    {
+      file: 'cart.kt',
+      source: 'class Fraud {\n  fun flag() {\n    val x = 1\n  }\n}\n',
+      expect: ['Fraud', 'Fraud.flag'],
+    },
+    {
+      file: 'cart.php',
+      source: '<?php\nclass Settings {\n  public function get() {\n    $x = 1;\n  }\n}\n',
+      expect: ['Settings', 'Settings.get'],
+    },
+  ];
+  for (const c of cases) {
+    const diff = parseDiff(`diff --git a/${c.file} b/${c.file}\n--- a/${c.file}\n+++ b/${c.file}\n@@ -3,1 +3,1 @@\n-    old\n+    changed\n`);
+    const out = buildChangedSymbols({ diffFiles: diff, sourceFor: () => c.source, parse });
+    const names = out.symbols.map((s) => s.name).sort();
+    for (const name of c.expect) {
+      assert.ok(names.includes(name), `${c.file} expected ${name}, got ${JSON.stringify(names)}`);
+    }
+  }
+});
+
+test('renames are emitted as renamed with old and new names', { skip: (await loadTreeSitterParse()) ? false : 'tree-sitter bindings not installed' }, async () => {
+  const parse = await loadTreeSitterParse();
+  const before = '<?php\nfunction calculateQuote($n) {\n  return $n;\n}\n';
+  const after = '<?php\nfunction computeQuote($n) {\n  return $n;\n}\n';
+  const diff = parseDiff('diff --git a/routes.php b/routes.php\n--- a/routes.php\n+++ b/routes.php\n@@ -2,1 +2,1 @@\n-function calculateQuote($n) {\n+function computeQuote($n) {\n');
+  const out = buildChangedSymbols({
+    diffFiles: diff,
+    sourceFor: () => after,
+    beforeFor: () => before,
+    parse,
+  });
+  assert.equal(out.symbols.length, 1);
+  assert.equal(out.symbols[0].change, 'renamed');
+  assert.equal(out.symbols[0].name, 'computeQuote');
+  assert.equal(out.symbols[0].old_name, 'calculateQuote');
+});

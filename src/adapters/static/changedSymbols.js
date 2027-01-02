@@ -394,19 +394,83 @@ export function buildChangedSymbols({ diffFiles, sourceFor, beforeFor = null, pa
     }
     const afterNames = new Set(defs.map((d) => `${d.kind}:${d.name}`));
     const touched = [...f.changedLines, ...f.removedAt];
+    const fileSymbols = [];
     for (const d of defs) {
       if (touched.some((l) => l >= d.startLine && l <= d.endLine)) {
         const change = beforeNames && !beforeNames.has(`${d.kind}:${d.name}`) ? 'added' : 'modified';
-        symbols.push({ path: f.path, language, name: d.name, kind: d.kind, change, startLine: d.startLine, endLine: d.endLine });
+        fileSymbols.push({ path: f.path, language, name: d.name, kind: d.kind, change, startLine: d.startLine, endLine: d.endLine, text: d.text });
       }
     }
     for (const d of beforeDefs) {
       const key = `${d.kind}:${d.name}`;
       if (afterNames.has(key)) continue;
       if ([...(f.removedLines || [])].some((l) => l >= d.startLine && l <= d.endLine)) {
-        symbols.push({ path: f.path, language, name: d.name, kind: d.kind, change: 'removed', startLine: d.startLine, endLine: d.endLine });
+        fileSymbols.push({ path: f.path, language, name: d.name, kind: d.kind, change: 'removed', startLine: d.startLine, endLine: d.endLine, text: d.text });
       }
     }
+    symbols.push(...applyRenames(fileSymbols));
   }
   return { symbols, analyzed, failures };
+}
+
+function shortName(name) {
+  const parts = String(name || '').split('.');
+  return parts[parts.length - 1];
+}
+
+function ownerName(name) {
+  const i = String(name || '').lastIndexOf('.');
+  return i === -1 ? '' : name.slice(0, i);
+}
+
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function renameBodyKey(def) {
+  const short = shortName(def.name);
+  if (!short) return def.text || '';
+  return String(def.text || '').replace(new RegExp(`\\b${escapeRegExp(short)}\\b`, 'g'), '');
+}
+
+// Pair a removed definition with an added one of the same kind and owner when the
+// bodies match after blanking the identifier. Emit renamed instead of remove+add.
+function applyRenames(fileSymbols) {
+  const added = fileSymbols.filter((s) => s.change === 'added');
+  const removed = fileSymbols.filter((s) => s.change === 'removed');
+  const usedAdded = new Set();
+  const usedRemoved = new Set();
+  const renamed = [];
+  for (let r = 0; r < removed.length; r++) {
+    const rem = removed[r];
+    const remKey = renameBodyKey(rem);
+    if (!remKey) continue;
+    const matchIdx = added.findIndex((add, i) => (
+      !usedAdded.has(i)
+      && add.kind === rem.kind
+      && ownerName(add.name) === ownerName(rem.name)
+      && shortName(add.name) !== shortName(rem.name)
+      && renameBodyKey(add) === remKey
+    ));
+    if (matchIdx === -1) continue;
+    usedAdded.add(matchIdx);
+    usedRemoved.add(r);
+    const add = added[matchIdx];
+    renamed.push({
+      path: add.path,
+      language: add.language,
+      name: add.name,
+      old_name: rem.name,
+      kind: add.kind,
+      change: 'renamed',
+      startLine: add.startLine,
+      endLine: add.endLine,
+    });
+  }
+  const kept = fileSymbols.filter((s) => {
+    if (s.change === 'added') return !usedAdded.has(added.indexOf(s));
+    if (s.change === 'removed') return !usedRemoved.has(removed.indexOf(s));
+    return true;
+  }).map(({ text, ...rest }) => rest);
+  return [...kept, ...renamed];
 }
