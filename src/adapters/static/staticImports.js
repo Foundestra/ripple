@@ -22,6 +22,7 @@ const GRAMMAR_LOADERS = [
   ['ruby', 'tree-sitter-ruby', (mod) => mod.default],
   ['rust', 'tree-sitter-rust', (mod) => mod.default],
   ['kotlin', 'tree-sitter-kotlin', (mod) => mod.default],
+  ['php', 'tree-sitter-php', (mod) => mod.default.php],
 ];
 
 export async function loadTreeSitterParse() {
