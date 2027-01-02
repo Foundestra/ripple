@@ -16,7 +16,7 @@ const LANGUAGES = {
   '.kt': 'kotlin',
   '.php': 'php',
 };
-const TREE_SITTER_LANGUAGES = new Set(['java', 'python', 'go', 'javascript']);
+const TREE_SITTER_LANGUAGES = new Set(['java', 'python', 'go', 'javascript', 'typescript']);
 
 // Done-when fallback guard: records whether each file used Tree-sitter or the
 // regex/brace/indent scanner. Tests reset and read this; extraction itself is unchanged.
@@ -48,6 +48,13 @@ const DEFINITION_TYPES = {
     ['generator_function_declaration', 'function'],
     ['method_definition', 'function'],
     ['class_declaration', 'class'],
+  ]),
+  typescript: new Map([
+    ['function_declaration', 'function'],
+    ['generator_function_declaration', 'function'],
+    ['method_definition', 'function'],
+    ['class_declaration', 'class'],
+    ['abstract_class_declaration', 'class'],
   ]),
 };
 
@@ -228,9 +235,14 @@ export function definitionsOf(root, language) {
   const kinds = DEFINITION_TYPES[language];
   if (!kinds) return [];
   const out = [];
-  const walk = (node, enclosing) => {
+  const walk = (node, enclosing, enclosingKind) => {
     const kind = kinds.get(node.type);
     let next = enclosing;
+    let nextKind = enclosingKind;
+    if ((language === 'javascript' || language === 'typescript') && node.type === 'variable_declarator' && node.name) {
+      next = node.name;
+      nextKind = 'object';
+    }
     if (kind && node.name) {
       let resolvedKind = language === 'python' && kind === 'function' && enclosing ? 'method' : kind;
       let name = enclosing ? `${enclosing}.${node.name}` : node.name;
@@ -238,8 +250,15 @@ export function definitionsOf(root, language) {
         resolvedKind = 'method';
         name = node.receiverType ? `${node.receiverType}.${node.name}` : node.name;
       }
+      if ((language === 'javascript' || language === 'typescript') && node.type === 'method_definition') {
+        resolvedKind = enclosingKind === 'class' ? 'method' : 'function';
+        name = enclosing ? `${enclosing}.${node.name}` : node.name;
+      }
       out.push({ name, kind: resolvedKind, startLine: node.startLine, endLine: node.endLine, text: node.text });
-      if (resolvedKind === 'class' || resolvedKind === 'interface' || resolvedKind === 'enum') next = name;
+      if (resolvedKind === 'class' || resolvedKind === 'interface' || resolvedKind === 'enum') {
+        next = name;
+        nextKind = 'class';
+      }
     }
     if ((language === 'javascript' || language === 'typescript') && node.type === 'assignment_expression') {
       const exported = exportedAssignmentName(node);
@@ -248,9 +267,9 @@ export function definitionsOf(root, language) {
         out.push({ name, kind: 'function', startLine: node.startLine, endLine: node.endLine, text: node.text });
       }
     }
-    for (const child of node.children || []) walk(child, next);
+    for (const child of node.children || []) walk(child, next, nextKind);
   };
-  walk(root, '');
+  walk(root, '', '');
   return out;
 }
 
