@@ -17,6 +17,16 @@ const LANGUAGES = {
   '.php': 'php',
 };
 const TREE_SITTER_LANGUAGES = new Set(['java', 'python']);
+
+// Done-when fallback guard: records whether each file used Tree-sitter or the
+// regex/brace/indent scanner. Tests reset and read this; extraction itself is unchanged.
+export const extractionTrace = [];
+export function resetExtractionTrace() {
+  extractionTrace.length = 0;
+}
+export function treeSitterLanguages() {
+  return [...TREE_SITTER_LANGUAGES];
+}
 const DEFINITION_TYPES = {
   java: new Map([
     ['class_declaration', 'class'],
@@ -247,6 +257,11 @@ export function buildChangedSymbols({ diffFiles, sourceFor, beforeFor = null, pa
     const beforeText = beforeFor?.(f.path) ?? null;
     if (fileChangeIsCommentOnly(f, text, beforeText, language)) continue;
     const useTreeSitter = TREE_SITTER_LANGUAGES.has(language);
+    extractionTrace.push({
+      path: f.path,
+      language,
+      backend: useTreeSitter ? 'tree-sitter' : 'scanDefinitions',
+    });
     if (useTreeSitter && !parse) {
       failures.push({ path: f.path, reason: 'parser unavailable' });
       continue;

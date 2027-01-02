@@ -29,3 +29,43 @@ Attempts: 7. Kept: 6. Undone: 1.
 - `npm ci`: pass
 - `npm test`: 65 passed, 1 skipped, 0 failed
 - `npm run eval:ast`: **95.2% (40/42)**
+
+---
+
+# AST extraction fix run
+
+Branch: `loop/2027-01-02`
+Started: 2027-01-02T00:27:53Z
+Stop rule: success only when every Done-when item is verified; otherwise 25 experiments or 6 hours wall time.
+
+Keep decisions during the loop use existing tests (`node --test` excluding `test/ast-fallback-guard.test.js`). The fallback guard is the Done-when gate: reported every experiment, required to pass only at the end.
+
+## Frozen checksums (SHA-256)
+
+- `fixtures/ast/` aggregate: `269eb6d89c8f3a7b862a05c6602b20c18b2f7c45edc89dfd64c631aff0fffa3b`
+- `fixtures/ast-holdout/` aggregate: `5e557c691b22c6d71e1b3e6a5f50ef363201cb78320486f6d11b7f924f8b5e40`
+- `scripts/eval-ast.js`: `fad902f088d95da5778f8539615a6c65d5bf173fd36c9a9ad9bf4afc307efc80`
+- `src/eval/astEval.js`: `c1b207ac715d9ac9a333691b8b5ace04f66d399d4a72234d8fcff7623b357f88`
+
+## Baseline
+
+- `npm ci`: pass
+- Existing tests: 66 passed, 1 skipped, 0 failed
+- `npm test` (includes guard): 68 passed, 9 failed, 1 skipped
+- `npm run eval:ast`: **95.2% (40/42)** overall, **88.2% (15/17)** non-empty-only
+- Guard: java pass, python pass; go/javascript/typescript/csharp/cpp/ruby/rust/kotlin/php fail
+
+## Fallback-guard deliberate faults (disposable copy `/tmp/ripple-guard-fault`, not committed)
+
+| fault | result | after removal |
+|---|---|---|
+| Route Java back to `scanDefinitions` | java guard FAIL (`java must be in TREE_SITTER_LANGUAGES`) | java pass, python pass |
+| Route Python back to `scanDefinitions` | python guard FAIL | java pass, python pass |
+| Keep Java in the Tree-sitter set but still call `scanDefinitions` | java guard FAIL (`must call the Tree-sitter parse path`) | java pass, python pass |
+| Java extraction ignores the provided parser and uses a source-text name | java guard FAIL | java pass, python pass |
+| `loadTreeSitterParse` does not load/advertise the Java grammar | java guard FAIL (`must load grammar tree-sitter-java`) | java pass, python pass |
+
+## Experiments
+
+| # | idea | type | result | score | kept |
+|---|---|---|---|---|---|

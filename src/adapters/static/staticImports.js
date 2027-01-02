@@ -22,12 +22,16 @@ export async function loadTreeSitterParse() {
     const parsers = { java: new Parser(), python: new Parser() };
     parsers.java.setLanguage(Java.default);
     parsers.python.setLanguage(Python.default);
-    return (text, language) => {
+    const parse = (text, language) => {
+      if (!parsers[language]) throw new Error(`no Tree-sitter grammar loaded for ${language}`);
       const tree = parsers[language].parse(text);
       const root = toNormalized(tree.rootNode);
       root.hasError = typeof tree.rootNode.hasError === 'function' ? tree.rootNode.hasError() : !!tree.rootNode.hasError;
       return root;
     };
+    parse.treeSitterLanguages = Object.keys(parsers);
+    parse.grammars = { java: 'tree-sitter-java', python: 'tree-sitter-python' };
+    return parse;
   } catch {
     return null;
   }
