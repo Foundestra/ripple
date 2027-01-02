@@ -148,107 +148,6 @@ export function parseDiff(text) {
   return files;
 }
 
-function lineEndByBraces(lines, startIdx) {
-  let depth = 0;
-  let seen = false;
-  for (let i = startIdx; i < lines.length; i++) {
-    for (const ch of lines[i]) {
-      if (ch === '{') {
-        depth++;
-        seen = true;
-      } else if (ch === '}') {
-        depth--;
-      }
-    }
-    if (seen && depth <= 0) return i + 1;
-  }
-  return lines.length;
-}
-
-function lineEndByIndent(lines, startIdx) {
-  const indent = lines[startIdx].match(/^\s*/)[0].length;
-  for (let i = startIdx + 1; i < lines.length; i++) {
-    if (!lines[i].trim()) continue;
-    const next = lines[i].match(/^\s*/)[0].length;
-    if (next <= indent) return i;
-  }
-  return lines.length;
-}
-
-function scanDefinitions(text, language) {
-  const lines = text.split('\n');
-  const out = [];
-  const classStack = [];
-  const push = (kind, name, startIdx, endLine) => {
-    const enclosing = classStack.length ? classStack[classStack.length - 1].name : '';
-    const qualified = enclosing && (kind === 'method' || kind === 'function' || kind === 'class') ? `${enclosing}.${name}` : name;
-    out.push({ name: qualified, kind, startLine: startIdx + 1, endLine });
-  };
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    while (classStack.length && i + 1 > classStack[classStack.length - 1].endLine) classStack.pop();
-
-    let m;
-    if (language === 'go') {
-      m = line.match(/^func\s+\(\s*\w+\s+\*?(\w+)\s*\)\s+(\w+)\s*\(/);
-      if (m) {
-        out.push({ name: `${m[1]}.${m[2]}`, kind: 'method', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
-        continue;
-      }
-      m = line.match(/^func\s+(\w+)\s*\(/);
-      if (m) out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
-    } else if (language === 'javascript' || language === 'typescript') {
-      m = line.match(/^(?:export\s+)?(?:async\s+)?function\s+(\w+)\s*\(/);
-      if (m) {
-        out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
-        continue;
-      }
-      m = line.match(/^module\.exports\.(\w+)\s*=/);
-      if (m) {
-        out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
-        continue;
-      }
-      m = line.match(/^const\s+(\w+)\s*=\s*new\s+Proxy\b/);
-      if (m) classStack.push({ name: m[1], endLine: lineEndByBraces(lines, i) });
-      m = line.match(/^\s+(\w+)\s*\([^)]*\)\s*\{/);
-      if (m && !['if', 'for', 'while', 'switch', 'catch', 'function'].includes(m[1])) {
-        const enclosing = classStack.length ? classStack[classStack.length - 1].name : '';
-        const kind = enclosing ? 'function' : 'function';
-        const name = enclosing ? `${enclosing}.${m[1]}` : m[1];
-        out.push({ name, kind, startLine: i + 1, endLine: lineEndByBraces(lines, i) });
-      }
-    } else if (language === 'csharp' || language === 'cpp' || language === 'kotlin') {
-      m = line.match(/\b(?:class|struct)\s+(\w+)/);
-      if (m) {
-        const endLine = lineEndByBraces(lines, i);
-        const enclosing = classStack.length ? classStack[classStack.length - 1].name : '';
-        const name = enclosing ? `${enclosing}.${m[1]}` : m[1];
-        out.push({ name, kind: 'class', startLine: i + 1, endLine });
-        classStack.push({ name, endLine });
-        continue;
-      }
-      m = line.match(/^\s*(?:public|private|protected|internal|override|async|static|virtual|fun|Status|void|int|Task<[^>]+>|[\w.<>,]+)\s+(\w+)\s*\(/);
-      if (language === 'kotlin') m = line.match(/^\s*(?:fun)\s+(\w+)\s*\(/);
-      if (language === 'cpp') m = line.match(/^\s*(?:Status|void|double|int)\s+(\w+)\s*\(/);
-      if (m && !['if', 'for', 'while', 'switch'].includes(m[1])) {
-        const kind = classStack.length ? 'method' : 'function';
-        push(kind, m[1], i, lineEndByBraces(lines, i));
-      }
-    } else if (language === 'ruby') {
-      m = line.match(/^\s*def\s+(\w+)/);
-      if (m) out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByIndent(lines, i) });
-    } else if (language === 'rust') {
-      m = line.match(/^\s*(?:pub\s+)?(?:async\s+)?fn\s+(\w+)\s*\(/);
-      if (m) out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
-    } else if (language === 'php') {
-      m = line.match(/^\s*function\s+(\w+)\s*\(/);
-      if (m) out.push({ name: m[1], kind: 'function', startLine: i + 1, endLine: lineEndByBraces(lines, i) });
-    }
-  }
-  return out;
-}
-
 function isCommentOrBlank(line, language) {
   const t = line.trim();
   if (!t) return true;
@@ -369,13 +268,16 @@ export function buildChangedSymbols({ diffFiles, sourceFor, beforeFor = null, pa
     }
     const beforeText = beforeFor?.(f.path) ?? null;
     if (fileChangeIsCommentOnly(f, text, beforeText, language)) continue;
-    const useTreeSitter = TREE_SITTER_LANGUAGES.has(language);
+    if (!TREE_SITTER_LANGUAGES.has(language)) {
+      failures.push({ path: f.path, reason: 'language not parsed' });
+      continue;
+    }
     extractionTrace.push({
       path: f.path,
       language,
-      backend: useTreeSitter ? 'tree-sitter' : 'scanDefinitions',
+      backend: 'tree-sitter',
     });
-    if (useTreeSitter && !parse) {
+    if (!parse) {
       failures.push({ path: f.path, reason: 'parser unavailable' });
       continue;
     }
@@ -383,9 +285,9 @@ export function buildChangedSymbols({ diffFiles, sourceFor, beforeFor = null, pa
     let beforeDefs = [];
     let beforeNames = null;
     try {
-      defs = useTreeSitter ? definitionsOf(parseRoot(parse, text, language), language) : scanDefinitions(text, language);
+      defs = definitionsOf(parseRoot(parse, text, language), language);
       if (beforeText != null) {
-        beforeDefs = useTreeSitter ? definitionsOf(parseRoot(parse, beforeText, language), language) : scanDefinitions(beforeText, language);
+        beforeDefs = definitionsOf(parseRoot(parse, beforeText, language), language);
         beforeNames = new Set(beforeDefs.map((d) => `${d.kind}:${d.name}`));
       }
     } catch (err) {
