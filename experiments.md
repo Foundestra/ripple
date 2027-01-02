@@ -80,4 +80,17 @@ Keep decisions during the loop use existing tests (`node --test` excluding `test
 | 9 | Convert PHP symbol extraction to tree-sitter-php, including classes and visibility-prefixed methods. | structural | Tests passed. PHP guard passed. All 11 guard languages now pass. Rename fixture still emits add+remove. Checksums frozen. | 97.6% → 97.6% (non-empty 94.1% → 94.1%) | kept (`d5b34c5`) |
 | 10 | Detect renames by pairing removed and added definitions with the same kind, owner, and body after blanking the identifier. | structural | Tests passed, including new rename and qualification tests. Guard still 11/11. `syn-php-quote-rename` now matches. Checksums frozen. | 97.6% → 100.0% (non-empty 94.1% → 100.0%) | kept (`51d95f5`) |
 | 11 | Remove the regex/brace/indent `scanDefinitions` fallback so every supported language extracts only through Tree-sitter. | structural | Tests passed. Guard 11/11. `npm ci` succeeded. Tuning unchanged. Checksums frozen. | 100.0% → 100.0% (non-empty 100.0% → 100.0%) | kept (`a370c31`) |
-| 12 | Qualify Kotlin extension functions by receiver type from the syntax tree. | structural | Tests passed, including the new extension and generic-method cases. Guard 11/11. Tuning unchanged. Checksums frozen. | 100.0% → 100.0% (non-empty 100.0% → 100.0%) | kept |
+| 12 | Qualify Kotlin extension functions by receiver type from the syntax tree. | structural | Tests passed, including the new extension and generic-method cases. Guard 11/11. Tuning unchanged. Checksums frozen. | 100.0% → 100.0% (non-empty 100.0% → 100.0%) | kept (`787aaaa`) |
+
+Attempts: 12. Kept: 12. Undone: 0.
+
+## Final
+
+Stopped: 2027-01-02T00:34:31Z
+Stop condition fired: **success** — every Done-when item verified.
+
+- Frozen checksums: unchanged
+- `npm test`: 79 passed, 1 skipped, 0 failed
+- Guard: 11/11 languages pass
+- `npm run eval:ast`: **100.0% (42/42)** overall, **100.0% (17/17)** non-empty-only
+- `npm run eval:ast:holdout` (reported once, not used for decisions): **88.9% (16/18)** overall, **88.2% (15/17)** non-empty-only
