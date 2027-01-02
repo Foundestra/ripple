@@ -69,4 +69,5 @@ Keep decisions during the loop use existing tests (`node --test` excluding `test
 
 | # | idea | type | result | score | kept |
 |---|---|---|---|---|---|
-| 1 | Convert Go symbol extraction to tree-sitter-go, qualifying receiver methods from the syntax tree. | structural | Tests passed. Go guard passed. Tuning fixtures unchanged. Checksums frozen. | 95.2% → 95.2% (non-empty 88.2% → 88.2%) | kept |
+| 1 | Convert Go symbol extraction to tree-sitter-go, qualifying receiver methods from the syntax tree. | structural | Tests passed. Go guard passed. Tuning fixtures unchanged. Checksums frozen. | 95.2% → 95.2% (non-empty 88.2% → 88.2%) | kept (`c30697b`) |
+| 2 | Convert JavaScript symbol extraction to tree-sitter-javascript, including `module.exports` assignments. | structural | Tests passed. JavaScript guard passed. Tuning unchanged. Checksums frozen. | 95.2% → 95.2% (non-empty 88.2% → 88.2%) | kept |

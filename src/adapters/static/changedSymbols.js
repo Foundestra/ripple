@@ -16,7 +16,7 @@ const LANGUAGES = {
   '.kt': 'kotlin',
   '.php': 'php',
 };
-const TREE_SITTER_LANGUAGES = new Set(['java', 'python', 'go']);
+const TREE_SITTER_LANGUAGES = new Set(['java', 'python', 'go', 'javascript']);
 
 // Done-when fallback guard: records whether each file used Tree-sitter or the
 // regex/brace/indent scanner. Tests reset and read this; extraction itself is unchanged.
@@ -42,6 +42,12 @@ const DEFINITION_TYPES = {
   go: new Map([
     ['function_declaration', 'function'],
     ['method_declaration', 'method'],
+  ]),
+  javascript: new Map([
+    ['function_declaration', 'function'],
+    ['generator_function_declaration', 'function'],
+    ['method_definition', 'function'],
+    ['class_declaration', 'class'],
   ]),
 };
 
@@ -235,10 +241,24 @@ export function definitionsOf(root, language) {
       out.push({ name, kind: resolvedKind, startLine: node.startLine, endLine: node.endLine, text: node.text });
       if (resolvedKind === 'class' || resolvedKind === 'interface' || resolvedKind === 'enum') next = name;
     }
+    if ((language === 'javascript' || language === 'typescript') && node.type === 'assignment_expression') {
+      const exported = exportedAssignmentName(node);
+      if (exported) {
+        const name = enclosing ? `${enclosing}.${exported}` : exported;
+        out.push({ name, kind: 'function', startLine: node.startLine, endLine: node.endLine, text: node.text });
+      }
+    }
     for (const child of node.children || []) walk(child, next);
   };
   walk(root, '');
   return out;
+}
+
+function exportedAssignmentName(node) {
+  const left = (node.children || []).find((c) => c.type === 'member_expression');
+  const text = left?.text || '';
+  const m = text.match(/^(?:module\.)?exports\.([A-Za-z_$][\w$]*)$/);
+  return m ? m[1] : null;
 }
 
 function parseRoot(parse, text, language) {
