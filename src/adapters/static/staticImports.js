@@ -19,6 +19,7 @@ const GRAMMAR_LOADERS = [
   ['typescript', 'tree-sitter-typescript', (mod) => mod.default.typescript],
   ['csharp', 'tree-sitter-c-sharp', (mod) => mod.default],
   ['cpp', 'tree-sitter-cpp', (mod) => mod.default],
+  ['ruby', 'tree-sitter-ruby', (mod) => mod.default],
 ];
 
 export async function loadTreeSitterParse() {
