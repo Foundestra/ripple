@@ -20,6 +20,7 @@ const GRAMMAR_LOADERS = [
   ['csharp', 'tree-sitter-c-sharp', (mod) => mod.default],
   ['cpp', 'tree-sitter-cpp', (mod) => mod.default],
   ['ruby', 'tree-sitter-ruby', (mod) => mod.default],
+  ['rust', 'tree-sitter-rust', (mod) => mod.default],
 ];
 
 export async function loadTreeSitterParse() {
@@ -72,6 +73,10 @@ function declaratorName(node) {
 export function definitionName(node) {
   const named = node.childForFieldName?.('name');
   if (named?.text) return named.text;
+  if (node.type === 'impl_item') {
+    const ty = node.childForFieldName?.('type');
+    if (ty?.text) return ty.text.replace(/^r#/, '');
+  }
   if (node.type === 'function_definition' || node.type === 'declaration') {
     const fromDecl = declaratorName(node.childForFieldName?.('declarator'));
     if (fromDecl) return fromDecl;
