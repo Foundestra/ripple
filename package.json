@@ -32,6 +32,7 @@
     "pg": "^8.23.0",
     "tree-sitter": "^0.21.1",
     "tree-sitter-c-sharp": "^0.21.3",
+    "tree-sitter-cpp": "^0.22.3",
     "tree-sitter-go": "^0.21.2",
     "tree-sitter-java": "^0.23.2",
     "tree-sitter-javascript": "^0.21.4",
