@@ -246,6 +246,16 @@ test('methods record their enclosing class, impl, trait, or struct', { skip: (aw
       expect: ['Fraud', 'Fraud.flag'],
     },
     {
+      file: 'ext.kt',
+      source: 'fun OrderResult.isHighValue(): Boolean {\n  val x = true\n  return x\n}\n',
+      expect: ['OrderResult.isHighValue'],
+    },
+    {
+      file: 'session.ts',
+      source: 'class SessionGateway {\n  get<T>(id: string): T {\n    return id as T;\n  }\n}\n',
+      expect: ['SessionGateway', 'SessionGateway.get'],
+    },
+    {
       file: 'cart.php',
       source: '<?php\nclass Settings {\n  public function get() {\n    $x = 1;\n  }\n}\n',
       expect: ['Settings', 'Settings.get'],

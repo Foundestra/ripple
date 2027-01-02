@@ -208,8 +208,13 @@ export function definitionsOf(root, language) {
         name = node.name;
       }
       if (language === 'kotlin' && node.type === 'function_declaration') {
-        resolvedKind = enclosing ? 'method' : 'function';
-        name = enclosing ? `${enclosing}.${node.name}` : node.name;
+        if (node.receiverType) {
+          resolvedKind = 'method';
+          name = `${node.receiverType}.${node.name}`;
+        } else {
+          resolvedKind = enclosing ? 'method' : 'function';
+          name = enclosing ? `${enclosing}.${node.name}` : node.name;
+        }
       }
       if (language === 'php' && node.type === 'method_declaration') {
         resolvedKind = 'method';

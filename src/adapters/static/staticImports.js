@@ -92,12 +92,22 @@ export function definitionName(node) {
 
 function receiverTypeOf(node) {
   const receiver = node.childForFieldName?.('receiver');
-  if (!receiver) return null;
-  const stack = [receiver];
-  while (stack.length) {
-    const cur = stack.pop();
-    if (cur.type === 'type_identifier') return cur.text;
-    for (const child of cur.namedChildren || cur.children || []) stack.push(child);
+  if (receiver) {
+    const stack = [receiver];
+    while (stack.length) {
+      const cur = stack.pop();
+      if (cur.type === 'type_identifier') return cur.text;
+      for (const child of cur.namedChildren || cur.children || []) stack.push(child);
+    }
+  }
+  if (node.type === 'function_declaration') {
+    const kids = node.namedChildren || [];
+    const nameIdx = kids.findIndex((c) => c.type === 'simple_identifier');
+    const recv = kids.find((c, i) => c.type === 'user_type' && nameIdx !== -1 && i < nameIdx);
+    if (recv) {
+      const id = (recv.namedChildren || []).find((c) => c.type === 'type_identifier');
+      return id?.text || recv.text;
+    }
   }
   return null;
 }
