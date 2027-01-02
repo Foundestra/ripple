@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/load-generator/locustfile.py",
+      "language": "python",
+      "kind": "method",
+      "name": "WebsiteBrowserUser.add_product_to_cart",
+      "change": "modified",
+      "service": "load-generator"
+    },
+    {
+      "file": "src/load-generator/locustfile.py",
+      "language": "python",
+      "kind": "class",
+      "name": "WebsiteBrowserUser",
+      "change": "modified",
+      "service": "load-generator"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/ad/src/main/java/oteldemo/problempattern/GarbageCollectionTrigger.java",
+      "language": "java",
+      "kind": "method",
+      "name": "GarbageCollectionTrigger.Entry.finalize",
+      "change": "modified",
+      "service": "ad"
+    },
+    {
+      "file": "src/ad/src/main/java/oteldemo/problempattern/GarbageCollectionTrigger.java",
+      "language": "java",
+      "kind": "class",
+      "name": "GarbageCollectionTrigger.Entry",
+      "change": "modified",
+      "service": "ad"
+    },
+    {
+      "file": "src/ad/src/main/java/oteldemo/problempattern/GarbageCollectionTrigger.java",
+      "language": "java",
+      "kind": "class",
+      "name": "GarbageCollectionTrigger",
+      "change": "modified",
+      "service": "ad"
+    }
+  ]
+}

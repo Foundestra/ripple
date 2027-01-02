@@ -1,0 +1,37 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/shipping/src/shipping_service/tracking.rs",
+      "language": "rust",
+      "kind": "class",
+      "name": "TrackingId",
+      "change": "added",
+      "service": "shipping"
+    },
+    {
+      "file": "src/shipping/src/shipping_service/tracking.rs",
+      "language": "rust",
+      "kind": "method",
+      "name": "TrackingId.as_tracking_id",
+      "change": "added",
+      "service": "shipping"
+    },
+    {
+      "file": "src/shipping/src/shipping_service/tracking.rs",
+      "language": "rust",
+      "kind": "class",
+      "name": "UuidTracking",
+      "change": "added",
+      "service": "shipping"
+    },
+    {
+      "file": "src/shipping/src/shipping_service/tracking.rs",
+      "language": "rust",
+      "kind": "function",
+      "name": "create_tracking_id",
+      "change": "modified",
+      "service": "shipping"
+    }
+  ]
+}

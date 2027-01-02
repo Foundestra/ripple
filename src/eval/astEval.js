@@ -93,13 +93,15 @@ const AST_FIXTURE_SETS = {
   ast: ['fixtures', 'ast'],
   holdout: ['fixtures', 'ast-holdout'],
   'ast-holdout': ['fixtures', 'ast-holdout'],
+  holdout2: ['fixtures', 'ast-holdout-2'],
+  'ast-holdout-2': ['fixtures', 'ast-holdout-2'],
 };
 
 export function resolveAstFixturesDir(root, setName = 'tuning') {
   const key = String(setName || 'tuning').trim().toLowerCase();
   const parts = AST_FIXTURE_SETS[key];
   if (!parts) {
-    throw new Error(`unknown AST eval set "${setName}"; use tuning or holdout`);
+    throw new Error(`unknown AST eval set "${setName}"; use tuning, holdout, or holdout2`);
   }
   return path.join(root, ...parts);
 }

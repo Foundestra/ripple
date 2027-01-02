@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/cart/src/Log.cs",
+      "language": "csharp",
+      "kind": "method",
+      "name": "Log.HasRedisLogs",
+      "change": "added",
+      "service": "cart"
+    },
+    {
+      "file": "src/cart/src/Log.cs",
+      "language": "csharp",
+      "kind": "class",
+      "name": "Log",
+      "change": "modified",
+      "service": "cart"
+    }
+  ]
+}

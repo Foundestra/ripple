@@ -1,0 +1,12 @@
+diff --git a/src/load-generator/locustfile.py b/src/load-generator/locustfile.py
+--- a/src/load-generator/locustfile.py
++++ b/src/load-generator/locustfile.py
+@@ -278,7 +278,7 @@
+                     await page.goto("/cart", wait_until="domcontentloaded")
+                     await page.select_option('[name="currency_code"]', 'CHF')
+                     await page.wait_for_timeout(2000)  # giving the browser time to export the traces
+-                    logging.info("Currency changed to CHF")
++                    logging.info("Browser user changed currency to CHF")
+                 except Exception as e:
+                     logging.error(f"Error in change currency task: {str(e)}")
+ 

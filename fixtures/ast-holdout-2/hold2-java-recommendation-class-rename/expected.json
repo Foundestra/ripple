@@ -1,0 +1,14 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/recommendation/src/main/java/oteldemo/recommendation/FeatureFlagConfiguration.java",
+      "language": "java",
+      "kind": "class",
+      "name": "FlagdFeatureFlagConfiguration",
+      "change": "renamed",
+      "service": "recommendation",
+      "old_name": "FeatureFlagConfiguration"
+    }
+  ]
+}

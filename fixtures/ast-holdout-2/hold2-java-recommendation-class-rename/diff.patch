@@ -1,0 +1,12 @@
+diff --git a/src/recommendation/src/main/java/oteldemo/recommendation/FeatureFlagConfiguration.java b/src/recommendation/src/main/java/oteldemo/recommendation/FeatureFlagConfiguration.java
+--- a/src/recommendation/src/main/java/oteldemo/recommendation/FeatureFlagConfiguration.java
++++ b/src/recommendation/src/main/java/oteldemo/recommendation/FeatureFlagConfiguration.java
+@@ -16,7 +16,7 @@
+ import org.springframework.context.annotation.Configuration;
+ 
+ @Configuration(proxyBeanMethods = false)
+-class FeatureFlagConfiguration {
++class FlagdFeatureFlagConfiguration {
+ 
+   @Bean
+   FeatureProvider flagdProvider(OpenTelemetry openTelemetry) {

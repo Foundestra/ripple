@@ -1,0 +1,43 @@
+diff --git a/src/frontend/gateways/http/Shipping.gateway.ts b/src/frontend/gateways/http/Shipping.gateway.ts
+--- a/src/frontend/gateways/http/Shipping.gateway.ts
++++ b/src/frontend/gateways/http/Shipping.gateway.ts
+@@ -4,6 +4,19 @@
+ import { Address, CartItem, GetQuoteResponse } from '../../protos/demo';
+ 
+ const { SHIPPING_ADDR = '' } = process.env;
++
++interface ShippingQuoteClient {
++  getShippingCost(itemList: CartItem[], address: Address): Promise<GetQuoteResponse>;
++}
++
++abstract class AbstractShippingGateway implements ShippingQuoteClient {
++  abstract getShippingCost(itemList: CartItem[], address: Address): Promise<GetQuoteResponse>;
++
++  protected endpoint(): string {
++    return `${SHIPPING_ADDR}/get-quote`;
++  }
++}
++
+ 
+ // Transform address from camelCase to snake_case for HTTP API
+ const transformAddress = (address: Address) => ({
+@@ -28,7 +41,7 @@
+       address: transformAddress(address),
+     };
+ 
+-    const response = await fetch(`${SHIPPING_ADDR}/get-quote`, {
++    const response = await fetch(new ShippingQuoteGateway().endpoint(), {
+       method: 'POST',
+       headers: {
+         'Content-Type': 'application/json',
+@@ -57,4 +70,10 @@
+   },
+ });
+ 
++class ShippingQuoteGateway extends AbstractShippingGateway {
++  async getShippingCost(itemList: CartItem[], address: Address): Promise<GetQuoteResponse> {
++    return ShippingGateway().getShippingCost(itemList, address);
++  }
++}
++
+ export default ShippingGateway(); 

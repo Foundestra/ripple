@@ -1,0 +1,10 @@
+diff --git a/src/cart/src/Log.cs b/src/cart/src/Log.cs
+--- a/src/cart/src/Log.cs
++++ b/src/cart/src/Log.cs
+@@ -46,4 +46,6 @@
+ 
+     [LoggerMessage(Level = LogLevel.Information, EventName = "cart.health_watch.request", Message = "Received health watch request for service: {service}")]
+     public static partial void HealthWatchRequest(ILogger logger, string service);
++
++    public static bool HasRedisLogs() => true;
+ }

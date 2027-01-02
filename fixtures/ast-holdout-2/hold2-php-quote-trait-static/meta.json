@@ -1,0 +1,14 @@
+{
+  "id": "hold2-php-quote-trait-static",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "php"
+  ],
+  "case": "PHP traits and static methods",
+  "notes": "Fresh hold-out fixture. Frozen. Loop must never tune on or edit fixtures/ast-holdout-2/. UNCONFIRMED: PHP methods labeled Settings.get. Adds trait QuoteRuntime with a static method.",
+  "unconfirmed": [
+    "PHP methods labeled Settings.get"
+  ]
+}

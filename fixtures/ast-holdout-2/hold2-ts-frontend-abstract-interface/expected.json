@@ -1,0 +1,69 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/frontend/gateways/http/Shipping.gateway.ts",
+      "language": "typescript",
+      "kind": "interface",
+      "name": "ShippingQuoteClient",
+      "change": "added",
+      "service": "frontend"
+    },
+    {
+      "file": "src/frontend/gateways/http/Shipping.gateway.ts",
+      "language": "typescript",
+      "kind": "method",
+      "name": "ShippingQuoteClient.getShippingCost",
+      "change": "added",
+      "service": "frontend"
+    },
+    {
+      "file": "src/frontend/gateways/http/Shipping.gateway.ts",
+      "language": "typescript",
+      "kind": "class",
+      "name": "AbstractShippingGateway",
+      "change": "added",
+      "service": "frontend"
+    },
+    {
+      "file": "src/frontend/gateways/http/Shipping.gateway.ts",
+      "language": "typescript",
+      "kind": "method",
+      "name": "AbstractShippingGateway.getShippingCost",
+      "change": "added",
+      "service": "frontend"
+    },
+    {
+      "file": "src/frontend/gateways/http/Shipping.gateway.ts",
+      "language": "typescript",
+      "kind": "method",
+      "name": "AbstractShippingGateway.endpoint",
+      "change": "added",
+      "service": "frontend"
+    },
+    {
+      "file": "src/frontend/gateways/http/Shipping.gateway.ts",
+      "language": "typescript",
+      "kind": "class",
+      "name": "ShippingQuoteGateway",
+      "change": "added",
+      "service": "frontend"
+    },
+    {
+      "file": "src/frontend/gateways/http/Shipping.gateway.ts",
+      "language": "typescript",
+      "kind": "method",
+      "name": "ShippingQuoteGateway.getShippingCost",
+      "change": "added",
+      "service": "frontend"
+    },
+    {
+      "file": "src/frontend/gateways/http/Shipping.gateway.ts",
+      "language": "typescript",
+      "kind": "function",
+      "name": "ShippingGateway.getShippingCost",
+      "change": "modified",
+      "service": "frontend"
+    }
+  ]
+}

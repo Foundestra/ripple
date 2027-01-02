@@ -1,0 +1,29 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/fraud-detection/src/main/kotlin/frauddetection/main.kt",
+      "language": "kotlin",
+      "kind": "class",
+      "name": "FraudRuntime",
+      "change": "added",
+      "service": "fraud-detection"
+    },
+    {
+      "file": "src/fraud-detection/src/main/kotlin/frauddetection/main.kt",
+      "language": "kotlin",
+      "kind": "class",
+      "name": "FraudRuntime.Companion",
+      "change": "added",
+      "service": "fraud-detection"
+    },
+    {
+      "file": "src/fraud-detection/src/main/kotlin/frauddetection/main.kt",
+      "language": "kotlin",
+      "kind": "method",
+      "name": "FraudRuntime.Companion.consumerGroup",
+      "change": "added",
+      "service": "fraud-detection"
+    }
+  ]
+}

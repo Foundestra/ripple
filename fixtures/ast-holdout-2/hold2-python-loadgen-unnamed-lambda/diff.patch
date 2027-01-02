@@ -1,0 +1,12 @@
+diff --git a/src/load-generator/locustfile.py b/src/load-generator/locustfile.py
+--- a/src/load-generator/locustfile.py
++++ b/src/load-generator/locustfile.py
+@@ -293,7 +293,7 @@
+                     # Wait for Roof Binoculars image to load (awaiting successful XHR response in less than 15 seconds)
+                     async with page.expect_event(
+                         "response",
+-                        predicate=lambda r: '/images/products/RoofBinoculars.jpg' in r.url and r.status == 200,
++                        predicate=lambda r: '/images/products/RoofBinoculars.jpg' in r.url and r.status == 200 and r.ok,
+                         timeout=15000
+                     ):
+                         await page.goto("/", wait_until="domcontentloaded")

@@ -1,0 +1,15 @@
+{
+  "id": "hold2-multifile-cart-health-frontend",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "typescript",
+    "csharp"
+  ],
+  "case": "multi-file change",
+  "notes": "Fresh hold-out fixture. Frozen. Loop must never tune on or edit fixtures/ast-holdout-2/. UNCONFIRMED: TS factory methods named like ApiGateway.get.",
+  "unconfirmed": [
+    "TS factory methods named like ApiGateway.get"
+  ]
+}

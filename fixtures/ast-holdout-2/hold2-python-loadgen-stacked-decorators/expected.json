@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/load-generator/locustfile.py",
+      "language": "python",
+      "kind": "method",
+      "name": "WebsiteBrowserUser.open_cart_page_and_change_currency",
+      "change": "modified",
+      "service": "load-generator"
+    },
+    {
+      "file": "src/load-generator/locustfile.py",
+      "language": "python",
+      "kind": "class",
+      "name": "WebsiteBrowserUser",
+      "change": "modified",
+      "service": "load-generator"
+    }
+  ]
+}

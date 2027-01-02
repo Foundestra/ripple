@@ -1,0 +1,17 @@
+diff --git a/src/shipping/src/shipping_service/shipping_types.rs b/src/shipping/src/shipping_service/shipping_types.rs
+--- a/src/shipping/src/shipping_service/shipping_types.rs
++++ b/src/shipping/src/shipping_service/shipping_types.rs
+@@ -55,3 +55,13 @@
+ pub struct ShipOrderResponse {
+     pub tracking_id: String,
+ }
++
++pub struct Wrapper<T> {
++    pub inner: T,
++}
++
++impl<T> Wrapper<T> {
++    pub fn get(&self) -> &T {
++        &self.inner
++    }
++}

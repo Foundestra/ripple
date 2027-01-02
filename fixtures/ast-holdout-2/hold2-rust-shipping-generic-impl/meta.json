@@ -1,0 +1,11 @@
+{
+  "id": "hold2-rust-shipping-generic-impl",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "rust"
+  ],
+  "case": "Rust impl block with generics",
+  "notes": "Fresh hold-out fixture. Frozen. Loop must never tune on or edit fixtures/ast-holdout-2/. Adds Wrapper<T> and impl<T> Wrapper<T>::get."
+}

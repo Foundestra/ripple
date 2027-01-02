@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/checkout/main.go",
+      "language": "go",
+      "kind": "function",
+      "name": "newKeyedStore",
+      "change": "added",
+      "service": "checkout"
+    },
+    {
+      "file": "src/checkout/main.go",
+      "language": "go",
+      "kind": "method",
+      "name": "keyedStore.put",
+      "change": "added",
+      "service": "checkout"
+    }
+  ]
+}

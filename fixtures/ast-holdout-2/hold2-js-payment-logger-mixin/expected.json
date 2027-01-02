@@ -1,0 +1,13 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/payment/logger.js",
+      "language": "javascript",
+      "kind": "function",
+      "name": "mixin",
+      "change": "modified",
+      "service": "payment"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+diff --git a/src/frontend/gateways/rpc/Cart.gateway.ts b/src/frontend/gateways/rpc/Cart.gateway.ts
+--- a/src/frontend/gateways/rpc/Cart.gateway.ts
++++ b/src/frontend/gateways/rpc/Cart.gateway.ts
+@@ -11,7 +11,7 @@
+ const CartGateway = () => ({
+   getCart(userId: string) {
+     return new Promise<Cart>((resolve, reject) =>
+-      client.getCart({ userId }, (error, response) => (error ? reject(error) : resolve(response)))
++      client.getCart({ userId }, (error, response) => (error ? reject(error) : resolve(response as Cart)))
+     );
+   },
+   addItem(userId: string, item: CartItem) {

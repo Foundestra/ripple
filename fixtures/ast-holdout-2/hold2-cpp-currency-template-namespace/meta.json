@@ -1,0 +1,11 @@
+{
+  "id": "hold2-cpp-currency-template-namespace",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "cpp"
+  ],
+  "case": "C++ templates and namespaces",
+  "notes": "Fresh hold-out fixture. Frozen. Loop must never tune on or edit fixtures/ast-holdout-2/. Adds namespaced template nonNegative and uses it from GetSupportedCurrencies."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "hold2-rust-shipping-trait-default",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "rust"
+  ],
+  "case": "Rust trait default methods",
+  "notes": "Fresh hold-out fixture. Frozen. Loop must never tune on or edit fixtures/ast-holdout-2/. Adds trait TrackingId with a default method and uses it from create_tracking_id."
+}

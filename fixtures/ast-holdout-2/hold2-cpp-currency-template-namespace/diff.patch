@@ -1,0 +1,27 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -163,6 +163,7 @@
+     auto scope = get_tracer("currency")->WithActiveSpan(span);
+ 
+     span->AddEvent("Processing supported currencies request");
++    (void)currency::nonNegative(0);
+ 
+     for (auto &code : currency_conversion) {
+       response->add_currency_codes(code.first);
+@@ -328,6 +329,15 @@
+ }
+ }
+ 
++namespace currency
++{
++  template <typename T>
++  T nonNegative(T value)
++  {
++    return value < T(0) ? T(0) : value;
++  }
++}
++
+ int main(int argc, char **argv) {
+ 
+   sigset_t shutdown_signals;

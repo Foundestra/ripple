@@ -1,0 +1,11 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -253,6 +253,7 @@
+ 	}
+ 
+ 	// Query products matching search query in name or description
++	// Keep the lookup case-insensitive for storefront search.
+ 	searchPattern := "%" + strings.ToLower(query) + "%"
+ 	rows, err := db.QueryContext(ctx, `
+ 		SELECT p.id, p.name, p.description, p.picture, 

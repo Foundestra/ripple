@@ -1,0 +1,29 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/email/email_server.rb",
+      "language": "ruby",
+      "kind": "class",
+      "name": "EmailNotifier",
+      "change": "added",
+      "service": "email"
+    },
+    {
+      "file": "src/email/email_server.rb",
+      "language": "ruby",
+      "kind": "method",
+      "name": "EmailNotifier.confirmation_from",
+      "change": "added",
+      "service": "email"
+    },
+    {
+      "file": "src/email/email_server.rb",
+      "language": "ruby",
+      "kind": "function",
+      "name": "send_email",
+      "change": "modified",
+      "service": "email"
+    }
+  ]
+}

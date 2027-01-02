@@ -1,0 +1,27 @@
+diff --git a/src/email/email_server.rb b/src/email/email_server.rb
+--- a/src/email/email_server.rb
++++ b/src/email/email_server.rb
+@@ -34,6 +34,14 @@
+ end
+ 
+ $logger = OpenTelemetry.logger_provider.logger(name: 'email')
++
++class EmailNotifier
++  class << self
++    def confirmation_from
++      "noreply@example.com"
++    end
++  end
++end
+ 
+ otlp_metric_exporter = OpenTelemetry::Exporter::OTLP::Metrics::MetricsExporter.new
+ OpenTelemetry.meter_provider.add_metric_reader(otlp_metric_exporter)
+@@ -72,7 +80,7 @@
+ 
+     Pony.mail(
+       to:       data.email,
+-      from:     "noreply@example.com",
++      from:     EmailNotifier.confirmation_from,
+       subject:  "Your confirmation email",
+       body:     confirmation_content + " " * whitespace_length,
+       via:      :test

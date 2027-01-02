@@ -1,0 +1,14 @@
+{
+  "id": "hold2-ts-frontend-abstract-interface",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "typescript"
+  ],
+  "case": "TS abstract class and interface methods",
+  "notes": "Fresh hold-out fixture. Frozen. Loop must never tune on or edit fixtures/ast-holdout-2/. Adds an interface, abstract class, and concrete subclass; ShippingGateway.getShippingCost body changes.",
+  "unconfirmed": [
+    "TS factory methods named like ApiGateway.get"
+  ]
+}

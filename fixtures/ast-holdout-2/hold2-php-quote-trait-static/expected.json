@@ -1,0 +1,29 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/quote/src/Application/Settings/Settings.php",
+      "language": "php",
+      "kind": "class",
+      "name": "QuoteRuntime",
+      "change": "added",
+      "service": "quote"
+    },
+    {
+      "file": "src/quote/src/Application/Settings/Settings.php",
+      "language": "php",
+      "kind": "method",
+      "name": "QuoteRuntime.serviceName",
+      "change": "added",
+      "service": "quote"
+    },
+    {
+      "file": "src/quote/src/Application/Settings/Settings.php",
+      "language": "php",
+      "kind": "class",
+      "name": "Settings",
+      "change": "modified",
+      "service": "quote"
+    }
+  ]
+}

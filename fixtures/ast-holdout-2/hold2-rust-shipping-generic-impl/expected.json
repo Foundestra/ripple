@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/shipping/src/shipping_service/shipping_types.rs",
+      "language": "rust",
+      "kind": "class",
+      "name": "Wrapper",
+      "change": "added",
+      "service": "shipping"
+    },
+    {
+      "file": "src/shipping/src/shipping_service/shipping_types.rs",
+      "language": "rust",
+      "kind": "method",
+      "name": "Wrapper.get",
+      "change": "added",
+      "service": "shipping"
+    }
+  ]
+}

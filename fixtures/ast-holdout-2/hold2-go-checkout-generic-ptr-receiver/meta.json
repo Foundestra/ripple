@@ -1,0 +1,11 @@
+{
+  "id": "hold2-go-checkout-generic-ptr-receiver",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "go"
+  ],
+  "case": "Go pointer receiver with generic type",
+  "notes": "Fresh hold-out fixture. Frozen. Loop must never tune on or edit fixtures/ast-holdout-2/. Adds keyedStore[T] and a pointer-receiver method put."
+}

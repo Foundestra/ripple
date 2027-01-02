@@ -1,0 +1,13 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/frontend/gateways/rpc/Cart.gateway.ts",
+      "language": "typescript",
+      "kind": "function",
+      "name": "CartGateway.getCart",
+      "change": "modified",
+      "service": "frontend"
+    }
+  ]
+}

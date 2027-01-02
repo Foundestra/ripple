@@ -1,0 +1,11 @@
+{
+  "id": "hold2-multifile-shipping-healthcheck-deleted",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "rust"
+  ],
+  "case": "multi-file change with wholesale file deletion",
+  "notes": "Fresh hold-out fixture. Frozen. Loop must never tune on or edit fixtures/ast-holdout-2/. Deletes healthcheck.rs and edits create_tracking_id."
+}

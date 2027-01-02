@@ -1,0 +1,11 @@
+{
+  "id": "hold2-python-loadgen-stacked-decorators",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "python"
+  ],
+  "case": "stacked decorators",
+  "notes": "Fresh hold-out fixture. Frozen. Loop must never tune on or edit fixtures/ast-holdout-2/. Method is decorated with both @task and @pw."
+}

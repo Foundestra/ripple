@@ -1,0 +1,11 @@
+diff --git a/src/cart/src/Program.cs b/src/cart/src/Program.cs
+--- a/src/cart/src/Program.cs
++++ b/src/cart/src/Program.cs
+@@ -30,6 +30,7 @@
+ using OpenTelemetry.OpAmp.Client;
+ 
+ var builder = WebApplication.CreateBuilder(args);
++
+ string valkeyAddress = builder.Configuration["VALKEY_ADDR"];
+ if (string.IsNullOrEmpty(valkeyAddress))
+ {

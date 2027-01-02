@@ -1,0 +1,11 @@
+{
+  "id": "hold2-python-loadgen-unnamed-lambda",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "python"
+  ],
+  "case": "unnamed lambda",
+  "notes": "Fresh hold-out fixture. Frozen. Loop must never tune on or edit fixtures/ast-holdout-2/. Edit is inside an unnamed lambda; nearest named method is add_product_to_cart."
+}

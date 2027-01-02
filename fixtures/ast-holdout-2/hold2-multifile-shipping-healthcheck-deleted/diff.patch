@@ -1,0 +1,29 @@
+diff --git a/src/shipping/src/healthcheck.rs b/src/shipping/src/healthcheck.rs
+deleted file mode 100644
+--- a/src/shipping/src/healthcheck.rs
++++ /dev/null
+@@ -1,14 +0,0 @@
+-// Copyright The OpenTelemetry Authors
+-// SPDX-License-Identifier: Apache-2.0
+-
+-use std::env;
+-use std::net::TcpStream;
+-use std::process;
+-
+-fn main() {
+-    let port = env::var("SHIPPING_PORT").unwrap_or_else(|_| "50050".to_string());
+-    match TcpStream::connect(format!("127.0.0.1:{}", port)) {
+-        Ok(_) => process::exit(0),
+-        Err(_) => process::exit(1),
+-    }
+-}
+diff --git a/src/shipping/src/shipping_service/tracking.rs b/src/shipping/src/shipping_service/tracking.rs
+--- a/src/shipping/src/shipping_service/tracking.rs
++++ b/src/shipping/src/shipping_service/tracking.rs
+@@ -5,5 +5,5 @@
+ 
+ /// returns a tracking ID
+ pub fn create_tracking_id() -> String {
+-    Uuid::new_v4().to_string()
++    format!("shp-{}", Uuid::new_v4())
+ }

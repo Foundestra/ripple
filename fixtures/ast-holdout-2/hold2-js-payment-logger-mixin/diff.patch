@@ -1,0 +1,12 @@
+diff --git a/src/payment/logger.js b/src/payment/logger.js
+--- a/src/payment/logger.js
++++ b/src/payment/logger.js
+@@ -6,7 +6,7 @@
+ const logger = pino({
+   mixin() {
+     return {
+-      'service.name': process.env['OTEL_SERVICE_NAME'],
++      'service.name': process.env['OTEL_SERVICE_NAME'] || 'payment',
+     }
+   },
+   formatters: {

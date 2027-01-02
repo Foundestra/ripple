@@ -1,0 +1,13 @@
+diff --git a/src/fraud-detection/src/main/kotlin/frauddetection/main.kt b/src/fraud-detection/src/main/kotlin/frauddetection/main.kt
+--- a/src/fraud-detection/src/main/kotlin/frauddetection/main.kt
++++ b/src/fraud-detection/src/main/kotlin/frauddetection/main.kt
+@@ -131,3 +131,9 @@
+     client.evaluationContext = ImmutableContext(clientAttrs)
+     return client.getBooleanValue(ff, false)
+ }
++
++class FraudRuntime {
++    companion object {
++        fun consumerGroup(): String = groupID
++    }
++}

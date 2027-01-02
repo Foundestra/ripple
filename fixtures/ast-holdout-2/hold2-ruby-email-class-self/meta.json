@@ -1,0 +1,11 @@
+{
+  "id": "hold2-ruby-email-class-self",
+  "status": "REVIEWED",
+  "source": "synthetic",
+  "based_on": "Foundestra/opentelemetry-demo@main",
+  "languages": [
+    "ruby"
+  ],
+  "case": "Ruby class << self",
+  "notes": "Fresh hold-out fixture. Frozen. Loop must never tune on or edit fixtures/ast-holdout-2/. Adds EmailNotifier with class << self and updates send_email."
+}

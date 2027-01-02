@@ -1,0 +1,12 @@
+diff --git a/src/ad/src/main/java/oteldemo/problempattern/GarbageCollectionTrigger.java b/src/ad/src/main/java/oteldemo/problempattern/GarbageCollectionTrigger.java
+--- a/src/ad/src/main/java/oteldemo/problempattern/GarbageCollectionTrigger.java
++++ b/src/ad/src/main/java/oteldemo/problempattern/GarbageCollectionTrigger.java
+@@ -73,7 +73,7 @@
+         @SuppressWarnings("removal")
+         @Override
+         protected void finalize() throws Throwable {
+-            TimeUnit.MILLISECONDS.sleep(finalize_delay);
++            TimeUnit.MILLISECONDS.sleep(finalize_delay + 1);
+             super.finalize();
+         }
+     }

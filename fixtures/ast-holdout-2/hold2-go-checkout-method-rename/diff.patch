@@ -1,0 +1,21 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -435,7 +435,7 @@
+ 	defer span.End()
+ 
+ 	var out orderPrep
+-	cartItems, err := cs.getUserCart(ctx, userID)
++	cartItems, err := cs.loadUserCart(ctx, userID)
+ 	if err != nil {
+ 		return out, fmt.Errorf("cart failure: %+v", err)
+ 	}
+@@ -524,7 +524,7 @@
+ 	return quoteResp.CostUsd, nil
+ }
+ 
+-func (cs *checkout) getUserCart(ctx context.Context, userID string) ([]*pb.CartItem, error) {
++func (cs *checkout) loadUserCart(ctx context.Context, userID string) ([]*pb.CartItem, error) {
+ 	cart, err := cs.cartSvcClient.GetCart(ctx, &pb.GetCartRequest{UserId: userID})
+ 	if err != nil {
+ 		return nil, fmt.Errorf("failed to get user cart during checkout: %+v", err)

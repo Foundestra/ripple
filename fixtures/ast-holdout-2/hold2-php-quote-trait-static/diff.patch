@@ -1,0 +1,22 @@
+diff --git a/src/quote/src/Application/Settings/Settings.php b/src/quote/src/Application/Settings/Settings.php
+--- a/src/quote/src/Application/Settings/Settings.php
++++ b/src/quote/src/Application/Settings/Settings.php
+@@ -8,8 +8,18 @@
+ 
+ namespace App\Application\Settings;
+ 
++trait QuoteRuntime
++{
++    public static function serviceName(): string
++    {
++        return 'quote';
++    }
++}
++
+ class Settings implements SettingsInterface
+ {
++    use QuoteRuntime;
++
+     private array $settings;
+ 
+     public function __construct(array $settings)

@@ -1,0 +1,24 @@
+diff --git a/src/frontend/gateways/rpc/Cart.gateway.ts b/src/frontend/gateways/rpc/Cart.gateway.ts
+--- a/src/frontend/gateways/rpc/Cart.gateway.ts
++++ b/src/frontend/gateways/rpc/Cart.gateway.ts
+@@ -21,7 +21,7 @@
+   },
+   emptyCart(userId: string) {
+     return new Promise<Empty>((resolve, reject) =>
+-      client.emptyCart({ userId }, (error, response) => (error ? reject(error) : resolve(response)))
++      client.emptyCart({ userId }, (error, response) => (error ? reject(error) : resolve(response as Empty)))
+     );
+   },
+ });
+diff --git a/src/cart/src/services/HealthCheckService.cs b/src/cart/src/services/HealthCheckService.cs
+--- a/src/cart/src/services/HealthCheckService.cs
++++ b/src/cart/src/services/HealthCheckService.cs
+@@ -85,7 +85,7 @@
+ 
+         private static bool MatchesService(HealthCheckRegistration registration, string service)
+         {
+-            return registration.Name == service;
++            return string.Equals(registration.Name, service, StringComparison.Ordinal);
+         }
+ 
+         public override async Task Watch(HealthCheckRequest request, IServerStreamWriter<HealthCheckResponse> responseStream, ServerCallContext context)

@@ -1,0 +1,22 @@
+diff --git a/src/shipping/src/shipping_service/tracking.rs b/src/shipping/src/shipping_service/tracking.rs
+--- a/src/shipping/src/shipping_service/tracking.rs
++++ b/src/shipping/src/shipping_service/tracking.rs
+@@ -3,7 +3,17 @@
+ 
+ use uuid::Uuid;
+ 
++pub trait TrackingId {
++    fn as_tracking_id(&self) -> String {
++        Uuid::new_v4().to_string()
++    }
++}
++
++pub struct UuidTracking;
++
++impl TrackingId for UuidTracking {}
++
+ /// returns a tracking ID
+ pub fn create_tracking_id() -> String {
+-    Uuid::new_v4().to_string()
++    UuidTracking.as_tracking_id()
+ }

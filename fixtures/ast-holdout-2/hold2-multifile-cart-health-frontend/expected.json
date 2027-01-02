@@ -1,0 +1,29 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/frontend/gateways/rpc/Cart.gateway.ts",
+      "language": "typescript",
+      "kind": "function",
+      "name": "CartGateway.emptyCart",
+      "change": "modified",
+      "service": "frontend"
+    },
+    {
+      "file": "src/cart/src/services/HealthCheckService.cs",
+      "language": "csharp",
+      "kind": "method",
+      "name": "HealthServiceImpl.MatchesService",
+      "change": "modified",
+      "service": "cart"
+    },
+    {
+      "file": "src/cart/src/services/HealthCheckService.cs",
+      "language": "csharp",
+      "kind": "class",
+      "name": "HealthServiceImpl",
+      "change": "modified",
+      "service": "cart"
+    }
+  ]
+}

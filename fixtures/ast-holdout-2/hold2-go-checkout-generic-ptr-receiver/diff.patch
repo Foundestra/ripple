@@ -1,0 +1,22 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -752,3 +752,18 @@
+ 
+ 	return span
+ }
++
++type keyedStore[T any] struct {
++	mu    sync.Mutex
++	items map[string]T
++}
++
++func newKeyedStore[T any]() *keyedStore[T] {
++	return &keyedStore[T]{items: make(map[string]T)}
++}
++
++func (s *keyedStore[T]) put(key string, value T) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	s.items[key] = value
++}

@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/shipping/src/healthcheck.rs",
+      "language": "rust",
+      "kind": "function",
+      "name": "main",
+      "change": "removed",
+      "service": "shipping"
+    },
+    {
+      "file": "src/shipping/src/shipping_service/tracking.rs",
+      "language": "rust",
+      "kind": "function",
+      "name": "create_tracking_id",
+      "change": "modified",
+      "service": "shipping"
+    }
+  ]
+}

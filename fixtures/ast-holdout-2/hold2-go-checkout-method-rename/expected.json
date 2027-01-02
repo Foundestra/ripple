@@ -1,0 +1,22 @@
+{
+  "status": "REVIEWED",
+  "symbols": [
+    {
+      "file": "src/checkout/main.go",
+      "language": "go",
+      "kind": "method",
+      "name": "checkout.loadUserCart",
+      "change": "renamed",
+      "service": "checkout",
+      "old_name": "checkout.getUserCart"
+    },
+    {
+      "file": "src/checkout/main.go",
+      "language": "go",
+      "kind": "method",
+      "name": "checkout.prepareOrderItemsAndShippingQuoteFromCart",
+      "change": "modified",
+      "service": "checkout"
+    }
+  ]
+}

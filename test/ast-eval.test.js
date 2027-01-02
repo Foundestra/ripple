@@ -135,6 +135,18 @@ test('runAstEval can score the checked-in fixtures without throwing', async () =
 test('resolveAstFixturesDir keeps hold-out fixtures off the tuning path', () => {
   assert.equal(resolveAstFixturesDir(ROOT, 'tuning'), path.join(ROOT, 'fixtures', 'ast'));
   assert.equal(resolveAstFixturesDir(ROOT, 'holdout'), path.join(ROOT, 'fixtures', 'ast-holdout'));
+  assert.equal(resolveAstFixturesDir(ROOT, 'holdout2'), path.join(ROOT, 'fixtures', 'ast-holdout-2'));
+  const holdout2Dir = path.join(ROOT, 'fixtures', 'ast-holdout-2');
+  const holdout2 = listAstFixtures(holdout2Dir);
+  assert.ok(holdout2.length >= 18, `expected about 20 fresh hold-out fixtures, got ${holdout2.length}`);
+  assert.match(fs.readFileSync(path.join(holdout2Dir, 'README.md'), 'utf8'), /frozen/i);
+  assert.match(fs.readFileSync(path.join(holdout2Dir, 'README.md'), 'utf8'), /must never be used for tuning/);
+  assert.match(fs.readFileSync(path.join(holdout2Dir, 'LABELS.md'), 'utf8'), /## Labeling rules/);
+  const nonempty2 = scoreNonEmptyResults(
+    holdout2.map((fixture) => ({ pass: true, expected: fixture.expected.symbols || [] })),
+  );
+  assert.ok(nonempty2.total >= 16);
+  assert.ok(nonempty2.total < holdout2.length);
   const holdoutDir = path.join(ROOT, 'fixtures', 'ast-holdout');
   const holdout = listAstFixtures(holdoutDir);
   assert.ok(holdout.length >= 15, `expected about 15 hold-out fixtures, got ${holdout.length}`);
