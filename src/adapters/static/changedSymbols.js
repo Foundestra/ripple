@@ -16,7 +16,7 @@ const LANGUAGES = {
   '.kt': 'kotlin',
   '.php': 'php',
 };
-const TREE_SITTER_LANGUAGES = new Set(['java', 'python', 'go', 'javascript', 'typescript']);
+const TREE_SITTER_LANGUAGES = new Set(['java', 'python', 'go', 'javascript', 'typescript', 'csharp']);
 
 // Done-when fallback guard: records whether each file used Tree-sitter or the
 // regex/brace/indent scanner. Tests reset and read this; extraction itself is unchanged.
@@ -55,6 +55,14 @@ const DEFINITION_TYPES = {
     ['method_definition', 'function'],
     ['class_declaration', 'class'],
     ['abstract_class_declaration', 'class'],
+  ]),
+  csharp: new Map([
+    ['class_declaration', 'class'],
+    ['interface_declaration', 'interface'],
+    ['struct_declaration', 'class'],
+    ['record_declaration', 'class'],
+    ['method_declaration', 'method'],
+    ['constructor_declaration', 'constructor'],
   ]),
 };
 
