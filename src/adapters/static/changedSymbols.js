@@ -16,7 +16,7 @@ const LANGUAGES = {
   '.kt': 'kotlin',
   '.php': 'php',
 };
-const TREE_SITTER_LANGUAGES = new Set(['java', 'python']);
+const TREE_SITTER_LANGUAGES = new Set(['java', 'python', 'go']);
 
 // Done-when fallback guard: records whether each file used Tree-sitter or the
 // regex/brace/indent scanner. Tests reset and read this; extraction itself is unchanged.
@@ -38,6 +38,10 @@ const DEFINITION_TYPES = {
   python: new Map([
     ['class_definition', 'class'],
     ['function_definition', 'function'],
+  ]),
+  go: new Map([
+    ['function_declaration', 'function'],
+    ['method_declaration', 'method'],
   ]),
 };
 
@@ -222,9 +226,13 @@ export function definitionsOf(root, language) {
     const kind = kinds.get(node.type);
     let next = enclosing;
     if (kind && node.name) {
-      const resolvedKind = language === 'python' && kind === 'function' && enclosing ? 'method' : kind;
-      const name = enclosing ? `${enclosing}.${node.name}` : node.name;
-      out.push({ name, kind: resolvedKind, startLine: node.startLine, endLine: node.endLine });
+      let resolvedKind = language === 'python' && kind === 'function' && enclosing ? 'method' : kind;
+      let name = enclosing ? `${enclosing}.${node.name}` : node.name;
+      if (language === 'go' && kind === 'method') {
+        resolvedKind = 'method';
+        name = node.receiverType ? `${node.receiverType}.${node.name}` : node.name;
+      }
+      out.push({ name, kind: resolvedKind, startLine: node.startLine, endLine: node.endLine, text: node.text });
       if (resolvedKind === 'class' || resolvedKind === 'interface' || resolvedKind === 'enum') next = name;
     }
     for (const child of node.children || []) walk(child, next);

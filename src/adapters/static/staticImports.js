@@ -11,17 +11,30 @@ export const CIRCUIT_BREAKER_RATIO = 0.1;
 export const STATIC_PROTOCOL = 'static';
 
 // Native bindings are optional. Returns a parse(text, language) function, or null when unavailable.
+const GRAMMAR_LOADERS = [
+  ['java', 'tree-sitter-java', (mod) => mod.default],
+  ['python', 'tree-sitter-python', (mod) => mod.default],
+  ['go', 'tree-sitter-go', (mod) => mod.default],
+];
+
 export async function loadTreeSitterParse() {
   try {
-    const [TS, Java, Python] = await Promise.all([
-      import('tree-sitter'),
-      import('tree-sitter-java'),
-      import('tree-sitter-python'),
-    ]);
+    const TS = await import('tree-sitter');
     const Parser = TS.default;
-    const parsers = { java: new Parser(), python: new Parser() };
-    parsers.java.setLanguage(Java.default);
-    parsers.python.setLanguage(Python.default);
+    const parsers = {};
+    const grammars = {};
+    for (const [language, pkg, pick] of GRAMMAR_LOADERS) {
+      try {
+        const mod = await import(pkg);
+        const parser = new Parser();
+        parser.setLanguage(pick(mod));
+        parsers[language] = parser;
+        grammars[language] = pkg;
+      } catch {
+        // Optional until that language is converted; Java/Python stay required below.
+      }
+    }
+    if (!parsers.java || !parsers.python) return null;
     const parse = (text, language) => {
       if (!parsers[language]) throw new Error(`no Tree-sitter grammar loaded for ${language}`);
       const tree = parsers[language].parse(text);
@@ -30,18 +43,59 @@ export async function loadTreeSitterParse() {
       return root;
     };
     parse.treeSitterLanguages = Object.keys(parsers);
-    parse.grammars = { java: 'tree-sitter-java', python: 'tree-sitter-python' };
+    parse.grammars = grammars;
     return parse;
   } catch {
     return null;
   }
 }
 
+function firstNamed(node, types) {
+  for (const child of node.namedChildren || node.children || []) {
+    if (types.includes(child.type)) return child;
+  }
+  return null;
+}
+
+function declaratorName(node) {
+  if (!node) return null;
+  if (['identifier', 'field_identifier', 'type_identifier', 'destructor_name'].includes(node.type)) return node.text;
+  const nested = node.childForFieldName?.('declarator') || firstNamed(node, ['identifier', 'field_identifier', 'function_declarator', 'pointer_declarator', 'reference_declarator']);
+  return nested ? declaratorName(nested) : null;
+}
+
+export function definitionName(node) {
+  const named = node.childForFieldName?.('name');
+  if (named?.text) return named.text;
+  if (node.type === 'function_definition' || node.type === 'declaration') {
+    const fromDecl = declaratorName(node.childForFieldName?.('declarator'));
+    if (fromDecl) return fromDecl;
+  }
+  if (node.type === 'function_declaration' || node.type === 'class_declaration' || node.type === 'object_declaration') {
+    const id = firstNamed(node, ['simple_identifier', 'type_identifier', 'identifier']);
+    if (id?.text) return id.text;
+  }
+  return null;
+}
+
+function receiverTypeOf(node) {
+  const receiver = node.childForFieldName?.('receiver');
+  if (!receiver) return null;
+  const stack = [receiver];
+  while (stack.length) {
+    const cur = stack.pop();
+    if (cur.type === 'type_identifier') return cur.text;
+    for (const child of cur.namedChildren || cur.children || []) stack.push(child);
+  }
+  return null;
+}
+
 export function toNormalized(node) {
   return {
     type: node.type,
-    name: node.childForFieldName?.('name')?.text ?? null,
-    text: /import/.test(node.type) ? node.text : undefined,
+    name: definitionName(node),
+    receiverType: receiverTypeOf(node),
+    text: node.text,
     startLine: node.startPosition.row + 1,
     endLine: node.endPosition.row + 1,
     children: (node.children || []).map(toNormalized),
